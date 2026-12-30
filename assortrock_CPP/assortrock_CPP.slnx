@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="assortrock_CPP/assortrock_CPP.vcxproj" />
+  <Project Path="assortrock_CPP/assortrock_CPP.vcxproj" Id="da226c72-601c-4877-924a-14a77b2fa985" />
 </Solution>
