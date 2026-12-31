@@ -3,6 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="05_Condition/05_Condition.vcxproj" />
-  <Project Path="CPP/CPP.vcxproj" />
+  <Project Path="05_Condition/05_Condition.vcxproj" Id="0a147c56-5fd9-45bc-bb88-78ae2493271f" />
+  <Project Path="CPP/CPP.vcxproj" Id="62a3522e-caf5-40fb-83a3-b56063374f10" />
 </Solution>
