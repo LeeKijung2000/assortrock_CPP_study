@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\CPP\\assortrock_CPP_study\\CPP\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0A147C56-5FD9-45BC-BB88-78AE2493271F}|05_Condition\\05_Condition.vcxproj|D:\\CPP\\assortrock_CPP_study\\CPP\\05_Condition\\Condition.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0A147C56-5FD9-45BC-BB88-78AE2493271F}|05_Condition\\05_Condition.vcxproj|solutionrelative:05_Condition\\Condition.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{62A3522E-CAF5-40FB-83A3-B56063374F10}|CPP\\CPP.vcxproj|D:\\CPP\\assortrock_CPP_study\\CPP\\CPP\\CPP.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{62A3522E-CAF5-40FB-83A3-B56063374F10}|CPP\\CPP.vcxproj|solutionrelative:CPP\\CPP.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{3a0279d4-1a5c-4f7e-97c2-ec06915e7142}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Condition.cpp",
+              "DocumentMoniker": "D:\\CPP\\assortrock_CPP_study\\CPP\\05_Condition\\Condition.cpp",
+              "RelativeDocumentMoniker": "05_Condition\\Condition.cpp",
+              "ToolTip": "D:\\CPP\\assortrock_CPP_study\\CPP\\05_Condition\\Condition.cpp",
+              "RelativeToolTip": "05_Condition\\Condition.cpp",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAADEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-31T05:56:58.632Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CPP.cpp",
+              "DocumentMoniker": "D:\\CPP\\assortrock_CPP_study\\CPP\\CPP\\CPP.cpp",
+              "RelativeDocumentMoniker": "CPP\\CPP.cpp",
+              "ToolTip": "D:\\CPP\\assortrock_CPP_study\\CPP\\CPP\\CPP.cpp",
+              "RelativeToolTip": "CPP\\CPP.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-31T05:55:42.125Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
