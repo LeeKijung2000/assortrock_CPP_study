@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 기초 5장 — 연산자 (산술 · 증감 · 비교)</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1d2433; --sub:#5b6474; --line:#e4e0d6;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --warn:#c2410c; --warn-soft:#fff1e8;
+    --ok:#0f766e; --ok-soft:#e6f6f3;
+    --code-bg:#1e2230; --code-ink:#e6e9f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px 1fr;max-width:1180px;margin:0 auto;gap:32px;padding:32px 24px 80px}
+  nav{position:sticky;top:24px;align-self:start;font-size:14px}
+  nav .chap{font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+  nav h2{font-size:18px;margin:4px 0 16px}
+  nav a{display:block;color:var(--sub);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+  nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+  main{min-width:0}
+  header.hero{background:var(--ink);color:#fff;border-radius:18px;padding:36px 36px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+  header.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:3px 12px;border-radius:99px;font-size:13px;letter-spacing:.08em}
+  header.hero h1{font-size:34px;margin:14px 0 6px;line-height:1.3}
+  header.hero p{margin:0;color:#c7cde0}
+  header.hero .deco{position:absolute;right:28px;top:22px;font-family:Consolas,monospace;font-size:64px;color:rgba(255,255,255,.07);font-weight:700}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:22px}
+  section h2{margin:0 0 6px;font-size:23px;display:flex;align-items:center;gap:12px}
+  section h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+  section h3{font-size:17px;margin:22px 0 6px}
+  .lead{color:var(--sub);margin-top:0}
+  code{font-family:"D2Coding",Consolas,"Courier New",monospace;background:#eef0f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow:auto;font-size:14px;line-height:1.65;margin:12px 0;position:relative}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);color:#cfd5e6;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.2)}
+  .tk-c{color:#7f8aa3;font-style:italic}
+  .tk-s{color:#a5d6a7}
+  .tk-k{color:#82aaff;font-weight:600}
+  .tk-p{color:#f78c6c}
+  .tk-n{color:#ffcb6b}
+  .tk-e{color:#ff9cac;font-weight:700}
+  .tk-f{color:#c792ea}
+  .term{background:#0d1117;color:#d1fadf;border-radius:12px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;white-space:pre;overflow:auto;margin:12px 0}
+  .term::before{content:"▶ 실행 결과";display:block;color:#6b7a90;font-size:12px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#faf9f6;font-size:13px;color:var(--sub);letter-spacing:.04em}
+  td code{white-space:nowrap}
+  .box{border-radius:12px;padding:14px 18px;margin:14px 0}
+  .box b.t{display:block;margin-bottom:2px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+  .ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .goal{background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .goal .i{font-size:22px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vs > div{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .vs h4{margin:0 0 6px}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .flow span{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+  .flow i{color:var(--sub);font-style:normal}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fcfbf8}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:8px}
+  .q{font-weight:600}
+  ol.quiz{padding-left:20px}
+  ol.quiz li{margin-bottom:14px}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:30px}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}.vs{grid-template-columns:1fr}}
+  @media print{nav,.copy{display:none}.wrap{grid-template-columns:1fr}section{break-inside:avoid}body{background:#fff}}
+  header.hero code{background:rgba(255,255,255,.14);color:#fff}
+  .table-scroll{display:contents}
+  @media screen and (max-width:1180px){
+    .table-scroll{display:block;overflow-x:auto;margin:12px 0}
+    .table-scroll table{margin:0}
+    .vs>div{min-width:0;overflow-wrap:anywhere}
+  }
+  @media screen and (max-width:860px){
+    main,nav{overflow-wrap:anywhere}
+    section h2{display:block}
+    section h2 .num{margin-right:12px;vertical-align:middle}
+    .flow>span{min-width:0}
+    .flow>span{max-width:100%}
+    .table-scroll th,.table-scroll td{min-width:6em}
+    pre.cpp{padding-top:46px}
+  }
+  @media screen and (max-width:540px){
+    .wrap{padding-inline:12px}
+    section{padding-inline:16px}
+    header.hero{padding-inline:20px}
+    th,td{padding-inline:8px}
+    section ul,section ol{padding-left:22px}
+  }
+  /* KDT 그림 */
+  .kd-figure,.kd-view{background:#191e25;color:#f0f4fb;border:1px solid #303944;border-radius:13px;overflow-wrap:anywhere}
+  .kd-figure{margin:20px auto;max-width:680px;break-inside:avoid}
+  .kd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 4px;line-height:1.5}
+  .kd-head strong{font-size:16px}
+  .kd-figure svg,.kd-view svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  .kd-figure figcaption{font-size:14px;line-height:1.65;color:#d2dbe8;margin:2px 15px 0;padding:12px 0 15px;border-top:1px solid #35404b}
+  .kd-head button{background:#283342;border:1px solid #576877;border-radius:8px;padding:7px 12px;min-height:40px;color:#f5f8ff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+  .kd-head button:hover,.kd-head button:focus-visible{background:#265ed3;outline:2px solid #97c3ff}
+  .kd-view{width:min(96vw,1080px);max-width:96vw;max-height:94vh;max-height:94dvh;padding:0;margin:auto}
+  .kd-view[open]{display:flex;flex-direction:column}
+  .kd-view .kd-head button:disabled{opacity:.55;cursor:default}
+  .kd-view::backdrop{background:rgba(5,9,16,.82)}
+  .kd-view .kd-head{flex:none;flex-wrap:wrap;padding:10px 12px;gap:6px;border-bottom:1px solid #35404b}
+  .kd-view strong{margin-right:auto}
+  .kd-view .kd-canvas{overflow:auto;overscroll-behavior:contain;min-height:0}
+  .kd-view svg{max-width:none}
+  @media(max-width:540px){.kd-figure{margin-inline:-8px}.kd-view strong{flex-basis:100%}.kd-head{padding-inline:10px}}
+  @media print{.kd-figure{print-color-adjust:exact}.kd-head button,.kd-view[open]{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="chap">CHAPTER 05</div>
+  <h2>연산자</h2>
+  <a href="#goal">학습 목표</a>
+  <a href="#full">전체 코드</a>
+  <a href="#s1">1. 연산자와 대입</a>
+  <a href="#s2">2. 산술 연산자</a>
+  <a href="#s3">3. 디버깅으로 눈으로 보기</a>
+  <a href="#s4">4. 증감 연산자</a>
+  <a href="#s5">5. 비교 연산자</a>
+  <a href="#s6">6. 실수와 부동소수점 오차</a>
+  <a href="#mistake">자주 하는 실수</a>
+  <a href="#quiz">확인 문제</a>
+  <a href="#lab">실습 과제</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="deco">a++ % b</div>
+  <span class="tag">C++ 기초 · 5장</span>
+  <h1>연산자<br>계산하고, 비교하고, 하나씩 늘리기</h1>
+  <p>변수에 값을 담는 법을 배웠으니, 이제 그 값들로 <b>계산</b>하고 <b>비교</b>해 봅니다. 디버거로 변수가 변하는 순간을 직접 지켜보는 법도 익혀요.</p>
+</header>
+
+<section id="goal">
+  <h2><span class="num">★</span>학습 목표</h2>
+  <div class="goals">
+    <div class="goal"><div class="i">➕</div><b>산술 연산자</b><br><code>+ - * / %</code>를 쓰고, 정수 나눗셈 결과를 예측한다</div>
+    <div class="goal"><div class="i">🔼</div><b>증감 연산자</b><br>전치 <code>++a</code>와 후치 <code>a++</code>의 차이를 구분한다</div>
+    <div class="goal"><div class="i">⚖️</div><b>비교 연산자</b><br>결과가 참/거짓(1/0)으로 나오는 것을 안다</div>
+    <div class="goal"><div class="i">🐞</div><b>디버깅</b><br>중단점과 한 줄 실행으로 변수 값을 확인한다</div>
+  </div>
+</section>
+
+<section id="full">
+  <h2><span class="num">0</span>오늘의 전체 코드</h2>
+  <p class="lead">수업 소스의 설명 주석은 아래 개념 섹션으로 옮기고, 실제로 실행되는 코드만 정리했어요.</p>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    std::cout &lt;&lt; "Hello World!" &lt;&lt; std::endl;
+
+    float fNumber1 = 1.3f;
+    float fNumber2 = 1.5f;
+    float fResult = fNumber1 + fNumber2;
+
+    int iNumber1 = 5;
+    int iNumber2 = 12;
+
+    std::cout &lt;&lt; "====================산술 연산자=================" &lt;&lt; std::endl;
+    int iResult = iNumber1 + iNumber2;
+    std::cout &lt;&lt; "iNumber1 + iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+    iResult = iNumber1 - iNumber2;
+    std::cout &lt;&lt; "iNumber1 - iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+    iResult = iNumber1 * iNumber2;
+    std::cout &lt;&lt; "iNumber1 * iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+    iResult = iNumber1 / iNumber2;
+    std::cout &lt;&lt; "iNumber1 / iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+    iResult = iNumber1 % iNumber2;
+    std::cout &lt;&lt; "iNumber1 % iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "====================증감 연산자=================" &lt;&lt; std::endl;
+    int iNumber3 = 1;
+    int iResult3 = iNumber3++;
+    std::cout &lt;&lt; "[ iNumber3++ ]" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber3 : " &lt;&lt; iNumber3 &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iResult3 : " &lt;&lt; iResult3 &lt;&lt; std::endl;
+
+    int iNumber4 = 1;
+    int iResult4 = ++iNumber4;
+    std::cout &lt;&lt; "[ ++iNumber4 ]" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber4 : " &lt;&lt; iNumber4 &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iResult4 : " &lt;&lt; iResult4 &lt;&lt; std::endl;
+
+    int iNumber5 = 1;
+    int iResult5 = iNumber5--;
+    std::cout &lt;&lt; "[ iNumber5-- ]" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber5 : " &lt;&lt; iNumber5 &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iResult5 : " &lt;&lt; iResult5 &lt;&lt; std::endl;
+
+    int iNumber6 = 1;
+    int iResult6 = --iNumber6;
+    std::cout &lt;&lt; "[ --iNumber6 ]" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber6 : " &lt;&lt; iNumber6 &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iResult6 : " &lt;&lt; iResult6 &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "====================비교 연산자=================" &lt;&lt; std::endl;
+    int iNumber7 = 5;
+    int iNumber8 = 9;
+    std::cout &lt;&lt; "iNumber7 == iNumber8 : " &lt;&lt; (iNumber7 == iNumber8) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber7 != iNumber8 : " &lt;&lt; (iNumber7 != iNumber8) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber7 &lt; iNumber8 : " &lt;&lt; (iNumber7 &lt; iNumber8) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber7 &gt; iNumber8 : " &lt;&lt; (iNumber7 &gt; iNumber8) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber7 &lt;= iNumber8 : " &lt;&lt; (iNumber7 &lt;= iNumber8) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "iNumber7 &gt;= iNumber8 : " &lt;&lt; (iNumber7 &gt;= iNumber8) &lt;&lt; std::endl;
+
+    return 0;
+}</pre>
+  <div class="box tip"><b class="t">💡 이름 앞의 <code>i</code>, <code>f</code></b><code>iNumber</code>는 int, <code>fNumber</code>는 float라는 표시예요(3장). <code>fResult</code>는 계산만 하고 출력하지 않았으니 눈으로는 확인할 수 없어요. 6번에서 다시 다룹니다.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>연산자란? 그리고 대입 연산자</h2>
+  <p class="lead"><b>연산자</b>는 계산·논리·대입처럼 특정 <b>연산을 수행하는 기호</b>(또는 키워드)예요. 오늘은 산술, 증감, 비교 세 가지를 배웁니다.</p>
+<pre class="cpp">int iResult = iNumber1 + iNumber2;</pre>
+  <ul>
+    <li><code>=</code>는 <b>대입 연산자</b>예요. <b>오른쪽(RValue)</b> 값을 <b>왼쪽(LValue)</b> 그릇에 넣습니다.</li>
+    <li>오른쪽에는 값이나 계산식이, 왼쪽에는 값을 담을 변수가 와요. 거꾸로 <code>10 = a;</code>라고 쓰면 에러입니다.</li>
+    <li>위 코드는 "<code>iNumber1 + iNumber2</code>를 먼저 계산하고, 그 결과를 <code>iResult</code>에 넣어라"라는 뜻이에요.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ <code>=</code>와 <code>==</code>는 전혀 달라요</b><code>=</code>는 "넣어라", <code>==</code>는 "같은지 물어본다"입니다. 이 차이는 5번(비교)과 6장(조건문)에서 계속 중요해요.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>산술 연산자 — 사칙연산과 나머지</h2>
+  <div class="table-scroll"><table>
+    <tr><th>연산자</th><th>이름</th><th>의미</th></tr>
+    <tr><td><code>+</code></td><td>더하기</td><td>두 값을 더한다</td></tr>
+    <tr><td><code>-</code></td><td>빼기</td><td>앞의 값에서 뒤의 값을 뺀다</td></tr>
+    <tr><td><code>*</code></td><td>곱하기</td><td>두 값을 곱한다</td></tr>
+    <tr><td><code>/</code></td><td>나누기</td><td>앞의 값을 뒤의 값으로 나눈다 (몫)</td></tr>
+    <tr><td><code>%</code></td><td>나머지</td><td>나눈 뒤 남는 값. <code>5 / 2 = 2 ... 1</code>이면 <code>5 % 2</code>는 <code>1</code></td></tr>
+  </table></div>
+<pre class="cpp">int iNumber1 = 5;
+int iNumber2 = 12;
+
+int iResult = iNumber1 + iNumber2;
+std::cout &lt;&lt; "iNumber1 + iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+iResult = iNumber1 - iNumber2;
+std::cout &lt;&lt; "iNumber1 - iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+iResult = iNumber1 * iNumber2;
+std::cout &lt;&lt; "iNumber1 * iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+iResult = iNumber1 / iNumber2;
+std::cout &lt;&lt; "iNumber1 / iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;
+
+iResult = iNumber1 % iNumber2;
+std::cout &lt;&lt; "iNumber1 % iNumber2 : " &lt;&lt; iResult &lt;&lt; std::endl;</pre>
+<div class="term">Hello World!
+====================산술 연산자=================
+iNumber1 + iNumber2 : 17
+iNumber1 - iNumber2 : -7
+iNumber1 * iNumber2 : 60
+iNumber1 / iNumber2 : 0
+iNumber1 % iNumber2 : 5</div>
+  <ul>
+    <li><code>iResult</code>는 한 번만 만들고, 그다음부터는 <code>=</code>로 새 값을 덮어써요(3장). 변수를 매번 새로 만들지 않아도 됩니다.</li>
+    <li><b>정수끼리 나누면 결과도 정수</b>예요. <code>5 / 12</code>는 0.41...이지만 소수점은 버려서 <b>0</b>이 나옵니다.</li>
+    <li>이때 <code>5 % 12</code>는 <b>5</b>예요. 5를 12로 나누면 몫은 0이고 나머지가 5이기 때문이죠.</li>
+  </ul>
+  <h3>나머지 연산자의 활용 — 짝수 판별</h3>
+  <p>짝수는 2, 4, 6, 8... 이죠. 짝수의 특징은 <b>2로 나눈 나머지가 0</b>이라는 거예요. 그래서 <code>n % 2</code>가 <code>0</code>이면 짝수, <code>1</code>이면 홀수입니다. 게임에서 "짝수 턴마다 몬스터 행동", "5레벨마다 보상" 같은 규칙에 자주 쓰여요.</p>
+  <div class="box warn"><b class="t">⚠️ 0으로 나누지 마세요 (Zero Division)</b><code>/</code>와 <code>%</code>의 오른쪽에 0이 오면 프로그램이 <b>멈추거나 에러로 종료</b>돼요(수학에서 0으로 나눌 수 없는 것과 같아요). 나누는 값이 0일 수 있다면 나누기 전에 미리 검사해야 하는데, 그 방법은 6장 조건문에서 배웁니다.</div>
+  <div class="box tip"><b class="t">💡 계산 순서</b>수학처럼 <code>*</code> <code>/</code> <code>%</code>가 <code>+</code> <code>-</code>보다 먼저 계산돼요. <code>5 + 3 * 2</code>는 11입니다. 헷갈리면 괄호 <code>( )</code>로 묶으세요.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>디버깅 — 변수가 변하는 순간을 눈으로 보기</h2>
+  <p class="lead">다음 증감 연산자는 "코드를 읽기만 해서는" 헷갈리기 쉬워요. 그럴 때 쓰는 것이 <b>디버깅(debugging)</b>입니다. 프로그램을 한 줄씩 멈춰 가며 변수 값을 직접 확인하는 방법이에요. 개발자가 가장 많이 쓰는 도구 중 하나입니다.</p>
+  <div class="table-scroll"><table>
+    <tr><th>기능</th><th>사용법</th><th>설명</th></tr>
+    <tr><td>중단점(breakpoint)</td><td>줄 번호 옆 빈칸을 클릭, 또는 <code>F9</code></td><td>빨간 점이 찍혀요. 프로그램은 실행하다가 <b>중단점을 만나면 반드시 거기서 멈춥니다</b>.</td></tr>
+    <tr><td>한 줄씩 실행</td><td><code>F10</code></td><td>멈춘 상태에서 누를 때마다 <b>한 줄</b>씩 실행돼요.</td></tr>
+    <tr><td>조사식(Watch)</td><td>디버깅 중 창에서 변수 이름 입력</td><td>그 변수의 <b>현재 실제 값</b>을 보여 줘요.</td></tr>
+    <tr><td>중단점 전부 삭제</td><td><code>Ctrl + Shift + F9</code></td><td>찍어 둔 모든 중단점을 한 번에 지워요.</td></tr>
+  </table></div>
+  <div class="flow"><span>중단점 찍기 (<code>F9</code>)</span><i>→</i><span>디버그 실행</span><i>→</i><span>멈춤!</span><i>→</i><span><code>F10</code>으로 한 줄씩</span><i>→</i><span>조사식에서 값 확인</span></div>
+  <div class="box ok"><b class="t">✅ 직접 해 보기</b>다음 4번의 <code>int iResult3 = iNumber3++;</code> 줄에 중단점을 찍고 <code>F10</code>을 한 번 눌러 본 뒤, <code>iNumber3</code>과 <code>iResult3</code>의 값이 어떻게 바뀌는지 조사식으로 확인해 보세요.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>증감 연산자 — 1씩 늘리고 줄이기</h2>
+  <div class="table-scroll"><table>
+    <tr><th>연산자</th><th>뜻</th><th>후치(뒤에 붙임)</th><th>전치(앞에 붙임)</th></tr>
+    <tr><td><code>++</code></td><td>1 증가</td><td><code>a++</code></td><td><code>++a</code></td></tr>
+    <tr><td><code>--</code></td><td>1 감소</td><td><code>a--</code></td><td><code>--a</code></td></tr>
+  </table></div>
+  <p>둘 다 변수를 1 바꾸는 건 같아요. 그런데 <b>다른 변수에 결과를 대입할 때</b>는 순서가 달라집니다.</p>
+<pre class="cpp">int iNumber3 = 1;
+int iResult3 = iNumber3++;   // 후치
+
+int iNumber4 = 1;
+int iResult4 = ++iNumber4;   // 전치</pre>
+  <div class="vs">
+    <div><h4>후치 <code>iNumber3++</code></h4>① 먼저 <b>현재 값 1</b>을 <code>iResult3</code>에 넣고<br>② 그다음 <code>iNumber3</code>을 1 증가<br>→ <code>iNumber3 = 2</code>, <code>iResult3 = 1</code></div>
+    <div><h4>전치 <code>++iNumber4</code></h4>① 먼저 <code>iNumber4</code>를 <b>1 증가</b>시키고<br>② 증가한 값 2를 <code>iResult4</code>에 넣음<br>→ <code>iNumber4 = 2</code>, <code>iResult4 = 2</code></div>
+  </div>
+<pre class="cpp">int iNumber5 = 1;
+int iResult5 = iNumber5--;
+std::cout &lt;&lt; "[ iNumber5-- ]" &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber5 : " &lt;&lt; iNumber5 &lt;&lt; std::endl;
+std::cout &lt;&lt; "iResult5 : " &lt;&lt; iResult5 &lt;&lt; std::endl;
+
+int iNumber6 = 1;
+int iResult6 = --iNumber6;
+std::cout &lt;&lt; "[ --iNumber6 ]" &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber6 : " &lt;&lt; iNumber6 &lt;&lt; std::endl;
+std::cout &lt;&lt; "iResult6 : " &lt;&lt; iResult6 &lt;&lt; std::endl;</pre>
+<div class="term">====================증감 연산자=================
+[ iNumber3++ ]
+iNumber3 : 2
+iResult3 : 1
+[ ++iNumber4 ]
+iNumber4 : 2
+iResult4 : 2
+[ iNumber5-- ]
+iNumber5 : 0
+iResult5 : 1
+[ --iNumber6 ]
+iNumber6 : 0
+iResult6 : 0</div>
+  <ul>
+    <li><b>후치(<code>a++</code>)</b>: "<b>쓰고 나서</b> 올린다" = 값을 먼저 쓰고 증가. 결과에는 <b>증가 전</b> 값이 들어가요.</li>
+    <li><b>전치(<code>++a</code>)</b>: "<b>올리고 나서</b> 쓴다" = 먼저 증가하고 값을 씀. 결과에는 <b>증가 후</b> 값이 들어가요.</li>
+    <li>수업 소스에 있던 풀이 설명으로 정리하면 <code>iResult3 = iNumber3++;</code>는 ① <code>iResult3 = iNumber3;</code> ② <code>iNumber3 = iNumber3 + 1;</code> 순서로 일어납니다.</li>
+    <li>변수 자신은 어느 쪽이든 결국 1이 변해요. 차이는 <b>"옆에 있는 대입에 어떤 값이 들어가느냐"</b>뿐입니다.</li>
+  </ul>
+  <div class="box tip"><b class="t">💡 비유 — 게임 레벨업</b>후치는 "<b>현재 레벨을 기록하고 나서</b> 레벨업", 전치는 "<b>레벨업을 먼저 하고 나서</b> 새 레벨을 기록"이에요.</div>
+  <div class="box ok"><b class="t">✅ 혼자 쓸 때는 똑같아요</b><code>iNumber++;</code>와 <code>++iNumber;</code>를 줄에 혼자 쓰면 결과가 같아요. 차이는 위처럼 다른 변수에 대입하거나 출력할 때만 생깁니다. 이때 헷갈리지 않게 한 줄에 하나씩 쓰는 습관을 들이세요.</div>
+  <figure class="kd-figure">
+    <div class="kd-head"><strong>같은 증가, 다른 결과</strong><button type="button" aria-haspopup="dialog" aria-label="같은 증가, 다른 결과 확대">확대</button></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 253" role="img" aria-labelledby="kd-05-1-t kd-05-1-d" font-weight="600">
+      <title id="kd-05-1-t">같은 증가, 다른 결과</title><desc id="kd-05-1-d">시작값은 둘 다 1이다. 후위 증가식의 값은 1이고 전위 증가식의 값은 2다. 두 원본은 모두 2가 된다.</desc>
+      <defs><marker id="kd-05-1-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#929fac"/></marker></defs>
+      <text x="91" y="23" fill="#a9c7ff" font-size="16" text-anchor="middle" dominant-baseline="central">후위  iNumber3++</text><text x="269" y="23" fill="#87ead7" font-size="16" text-anchor="middle" dominant-baseline="central">전위  ++iNumber4</text><rect x="11" y="44" width="160" height="38" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="91" y="63.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">시작값  1</text><rect x="189" y="44" width="160" height="38" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="269" y="63.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">시작값  1</text><path d="M91 83L91 105" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-05-1-a)"/><rect x="11" y="107" width="160" height="38" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="91" y="126.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">식의 값  1</text><path d="M269 83L269 105" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-05-1-a)"/><rect x="189" y="107" width="160" height="38" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="269" y="126.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">식의 값  2</text><path d="M91 146L91 168" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-05-1-a)"/><rect x="11" y="170" width="160" height="38" rx="5" fill="#265ed3" stroke="#ffffff" stroke-opacity=".18"/><text x="91" y="189.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">iResult3 = 1</text><path d="M269 146L269 168" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-05-1-a)"/><rect x="189" y="170" width="160" height="38" rx="5" fill="#007c68" stroke="#ffffff" stroke-opacity=".18"/><text x="269" y="189.0" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">iResult4 = 2</text><text x="180" y="230" fill="#ced9e7" font-size="15" text-anchor="middle" dominant-baseline="central">문장이 끝나면 두 변수 모두 2</text>
+    </svg>
+    <figcaption>왼쪽은 증가 전 값, 오른쪽은 증가한 값을 결과 변수에 넣어요.</figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>비교 연산자 — 결과는 참(1) 또는 거짓(0)</h2>
+  <div class="table-scroll"><table>
+    <tr><th>연산자</th><th>뜻</th><th>예 (<code>x</code>와 <code>y</code>)</th></tr>
+    <tr><td><code>==</code></td><td>같다</td><td><code>x == y</code> : x와 y가 같으면 참</td></tr>
+    <tr><td><code>!=</code></td><td>다르다</td><td><code>x != y</code> : x와 y가 다르면 참</td></tr>
+    <tr><td><code>&lt;</code></td><td>작다</td><td><code>x &lt; y</code> : x가 y보다 작으면 참</td></tr>
+    <tr><td><code>&gt;</code></td><td>크다</td><td><code>x &gt; y</code> : x가 y보다 크면 참</td></tr>
+    <tr><td><code>&lt;=</code></td><td>작거나 같다</td><td><code>x &lt;= y</code> : x가 y보다 작거나 같으면 참</td></tr>
+    <tr><td><code>&gt;=</code></td><td>크거나 같다</td><td><code>x &gt;= y</code> : x가 y보다 크거나 같으면 참</td></tr>
+  </table></div>
+<pre class="cpp">int iNumber7 = 5;
+int iNumber8 = 9;
+std::cout &lt;&lt; "iNumber7 == iNumber8 : " &lt;&lt; (iNumber7 == iNumber8) &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber7 != iNumber8 : " &lt;&lt; (iNumber7 != iNumber8) &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber7 &lt; iNumber8 : " &lt;&lt; (iNumber7 &lt; iNumber8) &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber7 &gt; iNumber8 : " &lt;&lt; (iNumber7 &gt; iNumber8) &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber7 &lt;= iNumber8 : " &lt;&lt; (iNumber7 &lt;= iNumber8) &lt;&lt; std::endl;
+std::cout &lt;&lt; "iNumber7 &gt;= iNumber8 : " &lt;&lt; (iNumber7 &gt;= iNumber8) &lt;&lt; std::endl;</pre>
+<div class="term">====================비교 연산자=================
+iNumber7 == iNumber8 : 0
+iNumber7 != iNumber8 : 1
+iNumber7 &lt; iNumber8 : 1
+iNumber7 &gt; iNumber8 : 0
+iNumber7 &lt;= iNumber8 : 1
+iNumber7 &gt;= iNumber8 : 0</div>
+  <ul>
+    <li>비교한 결과는 <b>참(true) 또는 거짓(false)</b> 두 가지뿐이에요.</li>
+    <li><code>cout</code>으로 출력하면 참은 <b>1</b>, 거짓은 <b>0</b>으로 나옵니다. (<code>bool</code>은 3장에서 배운 그 논리형이에요.)</li>
+    <li><b>괄호 <code>( )</code>를 꼭 씌웠어요.</b> <code>&lt;&lt;</code>와 비교 연산자가 섞이면 해석이 꼬일 수 있어서, <code>cout</code> 안에서 비교할 때는 괄호로 묶는 것이 안전해요.</li>
+    <li>이 참/거짓은 다음 장 <b>조건문</b>에서 "만약 ~라면"을 판단하는 데 쓰입니다.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ 같은지 물을 때는 <code>=</code>가 아니라 <code>==</code></b><code>iNumber7 = iNumber8</code>은 비교가 아니라 <b>대입</b>이라서 <code>iNumber7</code>의 값이 9로 바뀌어 버려요.</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>실수(float, double)와 부동소수점 오차</h2>
+<pre class="cpp">float fNumber1 = 1.3f;
+float fNumber2 = 1.5f;
+float fResult = fNumber1 + fNumber2;</pre>
+  <ul>
+    <li>소스에서는 <code>fResult</code>를 만들기만 하고 출력하지는 않았어요. 중단점을 찍고 <b>조사식</b>으로 값을 확인해 보세요.</li>
+    <li>실수를 <b>부동소수점</b>으로 저장할 때 오차가 생길 수 있어요. MSVC에서 <code>float</code> 값 <code>1.2f</code>는 약 1.20000004768, <code>double</code> 값 <code>1.2</code>는 약 1.19999999999999996으로 저장돼요.</li>
+    <li><code>float</code>(4byte)와 <code>double</code>(8byte) 둘 다 해당돼요. 다만 <code>double</code>이 더 정밀합니다.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ 실수끼리 <code>==</code>로 비교하지 마세요</b>미세한 오차 때문에 "같아 보이는 두 실수"가 <code>==</code>로는 같지 않다고 나올 수 있어요. 오차를 감안하는 비교 방법은 나중에 배웁니다.</div>
+</section>
+
+<section id="mistake">
+  <h2><span class="num">!</span>자주 하는 실수</h2>
+  <div class="table-scroll"><table>
+    <tr><th>실수</th><th>무슨 일이?</th><th>고치기</th></tr>
+    <tr><td><code>int a = 5 / 2;</code> 를 2.5로 기대</td><td>정수끼리 나누면 소수점이 버려져 <code>2</code></td><td>실수로 계산하려면 <code>5.0 / 2</code></td></tr>
+    <tr><td><code>a / 0</code>, <code>a % 0</code></td><td>0으로 나눠서 프로그램이 멈추거나 비정상 종료</td><td>나누기 전에 0인지 검사 (6장)</td></tr>
+    <tr><td><code>int b = a++;</code> 에서 <code>b</code>가 증가된 값일 거라 생각</td><td>후치는 증가 <b>전</b> 값이 <code>b</code>에 들어감</td><td>증가된 값이 필요하면 <code>++a</code></td></tr>
+    <tr><td>비교할 때 <code>a = b</code></td><td>비교가 아니라 대입이라 <code>a</code>가 바뀜</td><td><code>a == b</code></td></tr>
+    <tr><td><code>cout &lt;&lt; a &lt; b;</code> (괄호 없음)</td><td>해석이 꼬여서 에러가 나거나 엉뚱한 출력</td><td><code>cout &lt;&lt; (a &lt; b);</code></td></tr>
+    <tr><td><code>float</code> 값을 <code>==</code>로 비교</td><td>부동소수점 오차 때문에 같지 않다고 나올 수 있음</td><td>오차를 감안한 비교(나중에)</td></tr>
+  </table></div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">?</span>확인 문제</h2>
+  <ol class="quiz">
+    <li><span class="q">다음 값을 각각 구하세요. <code>17 / 5</code>, <code>17 % 5</code></span>
+      <details><summary>정답 보기</summary><code>17 / 5 = 3</code> (정수 나눗셈이라 몫만), <code>17 % 5 = 2</code> (나머지).</details></li>
+    <li><span class="q">숫자 <code>n</code>이 짝수인지 홀수인지 알아보려면 어떤 식을 쓰나요?</span>
+      <details><summary>정답 보기</summary><code>n % 2</code>가 0이면 짝수, 1이면 홀수예요.</details></li>
+    <li><span class="q">다음 코드가 끝난 뒤 <code>a</code>와 <code>b</code>의 값은?<br><code>int a = 3; int b = a++;</code></span>
+      <details><summary>정답 보기</summary><code>a = 4</code>, <code>b = 3</code>. 후치는 먼저 대입하고 나서 증가시킵니다.</details></li>
+    <li><span class="q">다음 코드가 끝난 뒤 <code>a</code>와 <code>b</code>의 값은?<br><code>int a = 3; int b = --a;</code></span>
+      <details><summary>정답 보기</summary><code>a = 2</code>, <code>b = 2</code>. 전치는 먼저 감소시키고 그 값을 대입합니다.</details></li>
+    <li><span class="q"><code>std::cout &lt;&lt; (7 &gt;= 7) &lt;&lt; (7 != 7);</code>의 출력은?</span>
+      <details><summary>정답 보기</summary><code>10</code> — 앞은 참이라 <code>1</code>, 뒤는 거짓이라 <code>0</code>이 이어서 출력돼요.</details></li>
+    <li><span class="q">디버깅할 때 중단점을 찍는 단축키, 한 줄씩 실행하는 단축키는 무엇인가요?</span>
+      <details><summary>정답 보기</summary>중단점: <code>F9</code>, 한 줄씩 실행: <code>F10</code>. (모든 중단점 삭제는 <code>Ctrl + Shift + F9</code>)</details></li>
+  </ol>
+</section>
+
+<section id="lab">
+  <h2><span class="num">✎</span>실습 과제</h2>
+  <h3>과제 1. 데미지 계산기</h3>
+  <p>공격력과 방어력을 입력받아 <b>데미지 = 공격력 - 방어력</b>을 구하고, 스킬을 <b>3번 연속</b> 맞혔을 때의 총 데미지도 출력하세요.</p>
+<div class="term">공격력 방어력을 입력하세요: <span style="color:#ffcb6b">120 45</span>
+데미지: 75
+3연속 총 데미지: 225</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int atk = 0;
+    int def = 0;
+
+    std::cout &lt;&lt; "공격력 방어력을 입력하세요: ";
+    std::cin &gt;&gt; atk &gt;&gt; def;
+
+    int damage = atk - def;
+    std::cout &lt;&lt; "데미지: " &lt;&lt; damage &lt;&lt; "\n";
+    std::cout &lt;&lt; "3연속 총 데미지: " &lt;&lt; damage * 3 &lt;&lt; "\n";
+    return 0;
+}</pre></details>
+
+  <h3>과제 2. 아이템 정리</h3>
+  <p>전리품 아이템이 <b>99개</b> 있어요. 인벤토리 한 칸에는 최대 <b>20개</b>씩 담을 수 있습니다. <code>/</code>와 <code>%</code>를 이용해 "가득 찬 칸 수"와 "마지막 칸에 남는 개수"를 구해 출력하세요.</p>
+<div class="term">가득 찬 칸: 4
+남는 아이템: 19</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int itemCount = 99;
+    int slotSize = 20;
+
+    std::cout &lt;&lt; "가득 찬 칸: " &lt;&lt; itemCount / slotSize &lt;&lt; "\n";
+    std::cout &lt;&lt; "남는 아이템: " &lt;&lt; itemCount % slotSize &lt;&lt; "\n";
+    return 0;
+}</pre>
+    <p><small>정수끼리의 <code>/</code>는 몫, <code>%</code>는 나머지예요. 99 = 20 × 4 + 19.</small></p></details>
+
+  <h3>과제 3. 포션 증감과 짝수 레벨 (도전)</h3>
+  <p>포션이 <code>3</code>개 있습니다. 후치 증감으로 "포션을 사용한 뒤 개수"를 만들고(<code>int used = potion--;</code>), 전치 증감으로 "포션을 줍기"를 한 번 합니다(<code>int picked = ++potion;</code>). 그리고 레벨 <code>10</code>이 짝수인지 비교 연산자와 <code>%</code>로 출력해 보세요(짝수면 1). 각 줄의 결과를 <b>먼저 손으로 계산한 뒤</b> 실행해서 맞는지 확인하세요.</p>
+<div class="term">used : 3
+potion : 2
+picked : 3
+potion : 3
+짝수 레벨?: 1</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int potion = 3;
+
+    int used = potion--;      // used에는 증가/감소 전 값 3, potion은 2
+    std::cout &lt;&lt; "used : " &lt;&lt; used &lt;&lt; "\n";
+    std::cout &lt;&lt; "potion : " &lt;&lt; potion &lt;&lt; "\n";
+
+    int picked = ++potion;    // potion이 먼저 3이 되고, picked에도 3
+    std::cout &lt;&lt; "picked : " &lt;&lt; picked &lt;&lt; "\n";
+    std::cout &lt;&lt; "potion : " &lt;&lt; potion &lt;&lt; "\n";
+
+    int level = 10;
+    std::cout &lt;&lt; "짝수 레벨?: " &lt;&lt; (level % 2 == 0) &lt;&lt; "\n";
+    return 0;
+}</pre></details>
+</section>
+
+<footer>C++ 기초 · 5장 연산자 · 이전 장: 개발 팁과 버전 관리 · 다음 장: 조건문</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const KW = /^(int|float|double|char|bool|void|return|namespace|using|const|auto|if|else|for|while|class|struct)$/;
+  const FN = /^(printf|main|cout|cin|endl|std|scanf_s|scanf|sizeof)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function hlString(raw){
+    return '<span class="tk-s">' + esc(raw).replace(/(\\[ntr"\\'0]|%\.?\d*[dfcs])/g,'<span class="tk-e">$1</span>') + '</span>';
+  }
+  function hl(src){
+    let out='', i=0;
+    while(i<src.length){
+      const rest=src.slice(i);
+      let m;
+      if(m=rest.match(/^\/\*[\s\S]*?\*\//)||(m=rest.match(/^\/\/[^\n]*/))){out+='<span class="tk-c">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^#\w+/)){out+='<span class="tk-p">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^"(?:\\.|[^"\\\n])*"/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^'(?:\\.|[^'\\\n])*'/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^\d+(?:\.\d+)?f?/)){out+='<span class="tk-n">'+m[0]+'</span>';}
+      else if(m=rest.match(/^[A-Za-z_]\w*/)){
+        const w=m[0];
+        out+= KW.test(w)?'<span class="tk-k">'+w+'</span>': FN.test(w)?'<span class="tk-f">'+w+'</span>': w;
+      }
+      else {m=[rest[0]];out+=esc(m[0]);}
+      i+=m[0].length;
+    }
+    return out;
+  }
+  document.querySelectorAll('pre.cpp').forEach(pre=>{
+    const raw=pre.textContent;
+    pre.innerHTML='<code>'+hl(raw)+'</code>';
+    const b=document.createElement('button');
+    b.className='copy';b.textContent='복사';
+    b.onclick=()=>{navigator.clipboard.writeText(raw).then(()=>{b.textContent='복사됨!';setTimeout(()=>b.textContent='복사',1200);});};
+    pre.appendChild(b);
+  });
+})();
+</script>
+<dialog class="kd-view" aria-labelledby="kd-heading">
+  <div class="kd-head"><strong id="kd-heading"></strong>
+    <button type="button" aria-label="그림 축소">−</button><button type="button" aria-label="그림 확대">+</button>
+    <button type="button">맞춤</button><button type="button">닫기</button>
+  </div>
+  <div class="kd-canvas" tabindex="0" aria-label="확대한 그림을 스크롤해서 보기"></div>
+</dialog>
+<script>
+(()=>{
+  const view=document.querySelector('.kd-view'), canvas=view.querySelector('.kd-canvas');
+  const [less,more,fit,close]=view.querySelectorAll('button');
+  let source,svg,focusButton,scale;
+  function resize(next){
+    scale=Math.min(3,Math.max(1,next));
+    const ratio=svg.viewBox.baseVal.width/svg.viewBox.baseVal.height;
+    const cap=parseFloat(getComputedStyle(view).maxHeight)-view.querySelector('.kd-head').offsetHeight-5;
+    const full=Math.min(canvas.clientWidth,Math.floor(Math.max(120,cap)*ratio));
+    svg.style.width=Math.round(full*scale)+'px';
+    canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;
+    canvas.scrollTop=0;
+    less.disabled=scale===1;
+    more.disabled=scale===3;
+  }
+  document.querySelectorAll('.kd-figure').forEach(fig=>{
+    const button=fig.querySelector('button');
+    button.onclick=()=>{
+      focusButton=button;
+      source=fig;
+      svg=fig.querySelector('svg');
+      view.querySelector('strong').textContent=fig.querySelector('strong').textContent;
+      fig.style.minHeight=fig.offsetHeight+'px';
+      canvas.append(svg);
+      view.showModal();
+      resize(1);
+      close.focus({preventScroll:true});
+    };
+  });
+  window.addEventListener('resize',()=>{if(view.open)resize(scale)});
+  more.onclick=()=>resize(scale+.5);
+  less.onclick=()=>resize(scale-.5);
+  fit.onclick=()=>resize(1);
+  close.onclick=()=>view.close();
+  view.onclick=e=>{if(e.target===view)view.close()};
+  view.onclose=()=>{
+    svg.removeAttribute('style');
+    source.querySelector('figcaption').before(svg);
+    source.style.minHeight='';
+    focusButton.focus({preventScroll:true});
+  };
+})();
+</script>
+</body>
+</html>

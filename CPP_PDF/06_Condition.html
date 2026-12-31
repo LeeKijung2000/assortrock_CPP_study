@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 기초 6장 — 조건문 (if · else if · else)</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1d2433; --sub:#5b6474; --line:#e4e0d6;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --warn:#c2410c; --warn-soft:#fff1e8;
+    --ok:#0f766e; --ok-soft:#e6f6f3;
+    --code-bg:#1e2230; --code-ink:#e6e9f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px 1fr;max-width:1180px;margin:0 auto;gap:32px;padding:32px 24px 80px}
+  nav{position:sticky;top:24px;align-self:start;font-size:14px}
+  nav .chap{font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+  nav h2{font-size:18px;margin:4px 0 16px}
+  nav a{display:block;color:var(--sub);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+  nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+  main{min-width:0}
+  header.hero{background:var(--ink);color:#fff;border-radius:18px;padding:36px 36px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+  header.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:3px 12px;border-radius:99px;font-size:13px;letter-spacing:.08em}
+  header.hero h1{font-size:34px;margin:14px 0 6px;line-height:1.3}
+  header.hero p{margin:0;color:#c7cde0}
+  header.hero .deco{position:absolute;right:28px;top:22px;font-family:Consolas,monospace;font-size:64px;color:rgba(255,255,255,.07);font-weight:700}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:22px}
+  section h2{margin:0 0 6px;font-size:23px;display:flex;align-items:center;gap:12px}
+  section h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+  section h3{font-size:17px;margin:22px 0 6px}
+  .lead{color:var(--sub);margin-top:0}
+  code{font-family:"D2Coding",Consolas,"Courier New",monospace;background:#eef0f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow:auto;font-size:14px;line-height:1.65;margin:12px 0;position:relative}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);color:#cfd5e6;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.2)}
+  .tk-c{color:#7f8aa3;font-style:italic}
+  .tk-s{color:#a5d6a7}
+  .tk-k{color:#82aaff;font-weight:600}
+  .tk-p{color:#f78c6c}
+  .tk-n{color:#ffcb6b}
+  .tk-e{color:#ff9cac;font-weight:700}
+  .tk-f{color:#c792ea}
+  .term{background:#0d1117;color:#d1fadf;border-radius:12px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;white-space:pre;overflow:auto;margin:12px 0}
+  .term::before{content:"▶ 실행 결과";display:block;color:#6b7a90;font-size:12px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#faf9f6;font-size:13px;color:var(--sub);letter-spacing:.04em}
+  td code{white-space:nowrap}
+  .box{border-radius:12px;padding:14px 18px;margin:14px 0}
+  .box b.t{display:block;margin-bottom:2px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+  .ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .goal{background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .goal .i{font-size:22px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vs > div{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .vs h4{margin:0 0 6px}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .flow span{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+  .flow i{color:var(--sub);font-style:normal}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fcfbf8}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:8px}
+  .q{font-weight:600}
+  ol.quiz{padding-left:20px}
+  ol.quiz li{margin-bottom:14px}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:30px}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}.vs{grid-template-columns:1fr}}
+  @media print{nav,.copy{display:none}.wrap{grid-template-columns:1fr}section{break-inside:avoid}body{background:#fff}}
+  header.hero code{background:rgba(255,255,255,.14);color:#fff}
+  .table-scroll{display:contents}
+  @media screen and (max-width:1180px){
+    .table-scroll{display:block;overflow-x:auto;margin:12px 0}
+    .table-scroll table{margin:0}
+    .vs>div{min-width:0;overflow-wrap:anywhere}
+  }
+  @media screen and (max-width:860px){
+    main,nav{overflow-wrap:anywhere}
+    section h2{display:block}
+    section h2 .num{margin-right:12px;vertical-align:middle}
+    .flow>span{min-width:0}
+    .flow>span{max-width:100%}
+    .table-scroll th,.table-scroll td{min-width:6em}
+    pre.cpp{padding-top:46px}
+  }
+  @media screen and (max-width:540px){
+    .wrap{padding-inline:12px}
+    section{padding-inline:16px}
+    header.hero{padding-inline:20px}
+    th,td{padding-inline:8px}
+    section ul,section ol{padding-left:22px}
+  }
+  /* KDT 그림 */
+  .kd-figure,.kd-view{background:#191e25;color:#f0f4fb;border:1px solid #303944;border-radius:13px;overflow-wrap:anywhere}
+  .kd-figure{margin:20px auto;max-width:680px;break-inside:avoid}
+  .kd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 4px;line-height:1.5}
+  .kd-head strong{font-size:16px}
+  .kd-figure svg,.kd-view svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  .kd-figure figcaption{font-size:14px;line-height:1.65;color:#d2dbe8;margin:2px 15px 0;padding:12px 0 15px;border-top:1px solid #35404b}
+  .kd-head button{background:#283342;border:1px solid #576877;border-radius:8px;padding:7px 12px;min-height:40px;color:#f5f8ff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+  .kd-head button:hover,.kd-head button:focus-visible{background:#265ed3;outline:2px solid #97c3ff}
+  .kd-view{width:min(96vw,1080px);max-width:96vw;max-height:94vh;max-height:94dvh;padding:0;margin:auto}
+  .kd-view[open]{display:flex;flex-direction:column}
+  .kd-view .kd-head button:disabled{opacity:.55;cursor:default}
+  .kd-view::backdrop{background:rgba(5,9,16,.82)}
+  .kd-view .kd-head{flex:none;flex-wrap:wrap;padding:10px 12px;gap:6px;border-bottom:1px solid #35404b}
+  .kd-view strong{margin-right:auto}
+  .kd-view .kd-canvas{overflow:auto;overscroll-behavior:contain;min-height:0}
+  .kd-view svg{max-width:none}
+  @media(max-width:540px){.kd-figure{margin-inline:-8px}.kd-view strong{flex-basis:100%}.kd-head{padding-inline:10px}}
+  @media print{.kd-figure{print-color-adjust:exact}.kd-head button,.kd-view[open]{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="chap">CHAPTER 06</div>
+  <h2>조건문 if</h2>
+  <a href="#goal">학습 목표</a>
+  <a href="#full">전체 코드</a>
+  <a href="#s1">1. if</a>
+  <a href="#s2">2. 중괄호 생략</a>
+  <a href="#s3">3. if - else</a>
+  <a href="#s4">4. if - else if - else</a>
+  <a href="#s5">5. 순서의 함정</a>
+  <a href="#s6">6. 이제 만들 수 있는 것들</a>
+  <a href="#mistake">자주 하는 실수</a>
+  <a href="#quiz">확인 문제</a>
+  <a href="#lab">실습 과제</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="deco">if (hp &lt;= 0)</div>
+  <span class="tag">C++ 기초 · 6장</span>
+  <h1>조건문<br>참이면 이쪽, 거짓이면 저쪽</h1>
+  <p>지금까지의 프로그램은 위에서 아래로 <b>무조건 한 줄씩</b> 실행됐어요. 이제 조건에 따라 <b>실행할 코드를 골라</b> 봅니다.</p>
+</header>
+
+<section id="goal">
+  <h2><span class="num">★</span>학습 목표</h2>
+  <div class="goals">
+    <div class="goal"><div class="i">🔀</div><b>실행 분기</b><br>조건이 참/거짓인지에 따라 코드가 갈라지는 것을 안다</div>
+    <div class="goal"><div class="i">❓</div><b>if</b><br>조건 하나로 실행 여부를 결정한다</div>
+    <div class="goal"><div class="i">↔️</div><b>if - else</b><br>참일 때와 거짓일 때를 나눈다</div>
+    <div class="goal"><div class="i">🪜</div><b>else if</b><br>여러 조건을 위에서부터 차례로 검사한다</div>
+  </div>
+</section>
+
+<section id="full">
+  <h2><span class="num">0</span>오늘의 전체 코드</h2>
+  <p class="lead">조건문은 주어진 조건의 <b>참/거짓</b>을 판별해서 코드 블록의 <b>실행 분기</b>를 나누는 문법이에요. 아래는 수업 소스에서 실행되는 부분을 정리한 것입니다. (소스 맨 아래의 실습 문제는 6번과 실습 과제에서 다룹니다.)</p>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    std::cout &lt;&lt; "==================if====================\n";
+    int iNumber = 10;
+    if (iNumber == 10)
+    {
+        std::cout &lt;&lt; "숫자는 10 입니다." &lt;&lt; std::endl;
+    }
+
+    if (iNumber != 15)
+    {
+        std::cout &lt;&lt; "숫자는 15가 아닙니다" &lt;&lt; std::endl;
+    }
+
+    // 조건에 따라 실행할 문장이 하나면 중괄호 생략 가능
+    int iNumber2 = 20;
+    if (iNumber2 == 20)
+        std::cout &lt;&lt; "숫자는 20 입니다" &lt;&lt; std::endl;
+
+    int iNumber3 = 30;
+    if (iNumber3 &lt; 29)
+        std::cout &lt;&lt; "iNumber3은 29보다 작은 수 입니다." &lt;&lt; std::endl;
+
+    std::cout &lt;&lt; "==================if - else ====================\n";
+
+    int iNumber4 = 40;
+    if (iNumber4 &gt;= 50)
+    {
+        std::cout &lt;&lt; "iNumber4는 50보다 크거나 같은 수 입니다." &lt;&lt; std::endl;
+    }
+    else
+    {
+        std::cout &lt;&lt; "iNumber4는 50보다 작은 수입니다." &lt;&lt; std::endl;
+    }
+
+    std::cout &lt;&lt; "==================if - else if - else ====================\n";
+    int iNumber5 = 100;
+    if (iNumber5 &lt; 25)                    // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 25보다 작을 수도 있습니다." &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 50)              // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 50이랑 같은 수 입니다." &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 200)             // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 200이랑 같아요" &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 300)             // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 300이랑 같아요" &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 400)             // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 400이랑 같아요" &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 500)             // 거짓
+    {
+        std::cout &lt;&lt; "iNumber5는 500이랑 같아요" &lt;&lt; std::endl;
+    }
+    else if (iNumber5 == 100)             // 참
+    {
+        std::cout &lt;&lt; "iNumber5는 100이랑 같아요" &lt;&lt; std::endl;
+    }
+    else if ((iNumber5 % 10) == 0)        // 참이지만 위에서 이미 끝났어요
+    {
+        std::cout &lt;&lt; "iNumber5는 10의 배수 입니다." &lt;&lt; std::endl;
+    }
+    else
+    {
+        std::cout &lt;&lt; "어떠한 조건도 맞지 않습니다." &lt;&lt; std::endl;
+    }
+
+    std::cout &lt;&lt; "테스트가 종료 되었습니다.";
+
+    return 0;
+}</pre>
+<div class="term">==================if====================
+숫자는 10 입니다.
+숫자는 15가 아닙니다
+숫자는 20 입니다
+==================if - else ====================
+iNumber4는 50보다 작은 수입니다.
+==================if - else if - else ====================
+iNumber5는 100이랑 같아요
+테스트가 종료 되었습니다.</div>
+  <div class="box tip"><b class="t">💡 소스 코드 읽는 연습</b>위 결과에서 <b>30은 29보다 작지 않아서</b> <code>iNumber3</code> 줄은 아무것도 출력하지 않았어요. 마지막 줄에는 <code>endl</code>이 없어서 결과 끝에서 줄이 바뀌지 않습니다.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>if — 조건이 참일 때만 실행</h2>
+<pre class="cpp">if (조건)
+{
+    로직;
+}</pre>
+  <p>소스의 첫 번째 예제를 한국어로 읽어 보세요.</p>
+<pre class="cpp">int iNumber = 10;
+if (iNumber == 10)          // 만약 iNumber가 10이랑 같다면
+{
+    std::cout &lt;&lt; "숫자는 10 입니다." &lt;&lt; std::endl;
+}
+
+if (iNumber != 15)          // 만약 iNumber가 15랑 같지 않다면
+{
+    std::cout &lt;&lt; "숫자는 15가 아닙니다" &lt;&lt; std::endl;
+}</pre>
+<div class="term">숫자는 10 입니다.
+숫자는 15가 아닙니다</div>
+  <ul>
+    <li><code>( )</code> 안의 <b>조건</b>이 참(true)이면 <code>{ }</code> 안의 코드가 실행되고, 거짓(false)이면 <b>통째로 건너뜁니다</b>.</li>
+    <li>조건에는 5장에서 배운 <b>비교 연산자</b>(<code>==</code>, <code>!=</code>, <code>&lt;</code> ...)를 씁니다.</li>
+    <li><code>if</code>가 두 개 나란히 있으면 <b>각각 따로</b> 검사해요. 위 예제는 둘 다 참이라 두 줄이 다 나왔습니다.</li>
+  </ul>
+  <div class="flow"><span>조건 검사</span><i>→ 참 →</i><span><code>{ }</code> 안 실행</span><i>→</i><span>다음 줄</span></div>
+  <div class="flow"><span>조건 검사</span><i>→ 거짓 →</i><span><code>{ }</code> 건너뜀</span><i>→</i><span>다음 줄</span></div>
+  <div class="box tip"><b class="t">💡 비유 — 게임 속 NPC</b>"만약 레벨이 10 이상이라면 보스방 문을 열어 준다." 조건이 맞을 때만 문이 열리죠. <code>if</code>가 바로 그 문지기예요.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>중괄호 <code>{ }</code> 생략하기</h2>
+<pre class="cpp">int iNumber2 = 20;
+if (iNumber2 == 20)
+    std::cout &lt;&lt; "숫자는 20 입니다" &lt;&lt; std::endl;
+
+int iNumber3 = 30;
+if (iNumber3 &lt; 29)
+    std::cout &lt;&lt; "iNumber3은 29보다 작은 수 입니다." &lt;&lt; std::endl;</pre>
+<div class="term">숫자는 20 입니다</div>
+  <ul>
+    <li>조건이 참일 때 실행할 코드가 <b>딱 한 문장</b>이면 <code>{ }</code>를 생략할 수 있어요.</li>
+    <li><code>iNumber3</code>은 30인데 <code>30 &lt; 29</code>는 거짓이라서, 두 번째 <code>if</code>는 아무것도 출력하지 않습니다.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ 생략하면 "if에 딸린 건 바로 다음 한 문장뿐"이에요</b>
+<pre class="cpp">if (hp &gt; 0)
+    std::cout &lt;&lt; "생존\n";
+    std::cout &lt;&lt; "전투 계속\n";   // if와 상관없이 항상 실행!</pre>
+들여쓰기가 되어 있어도 컴퓨터는 들여쓰기를 보지 않아요. 두 번째 출력문은 <code>if</code>에 속하지 않습니다. 문장이 늘어날 가능성이 있다면 처음부터 <code>{ }</code>를 쓰는 게 안전해요.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>if - else — 거짓일 때 할 일도 정하기</h2>
+<pre class="cpp">if (조건)
+{
+    로직 1;
+}
+else
+{
+    로직 2;
+}</pre>
+<pre class="cpp">int iNumber4 = 40;
+if (iNumber4 &gt;= 50)
+{
+    std::cout &lt;&lt; "iNumber4는 50보다 크거나 같은 수 입니다." &lt;&lt; std::endl;
+}
+else
+{
+    std::cout &lt;&lt; "iNumber4는 50보다 작은 수입니다." &lt;&lt; std::endl;
+}</pre>
+<div class="term">iNumber4는 50보다 작은 수입니다.</div>
+  <ul>
+    <li>조건이 참이면 <code>if</code> 블록, 거짓이면 <code>else</code> 블록이 실행돼요. <b>둘 중 정확히 하나</b>만 실행됩니다.</li>
+    <li><code>40 &gt;= 50</code>은 거짓이라서 <code>else</code> 쪽이 나왔어요.</li>
+  </ul>
+  <div class="box tip"><b class="t">💡 맞춤법 참고</b>"50보다 <b>크거나</b> 같은 수"처럼 출력 문구도 맞춤법을 확인하는 습관을 들이면 좋아요. (이번 결과는 40이라 이쪽 문구는 출력되지 않았습니다.)</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>if - else if - else — 여러 갈래로 나누기</h2>
+<pre class="cpp">if (조건1)
+{
+    로직1;
+}
+else if (조건2)
+{
+    로직2;
+}
+else if (조건3)
+{
+    로직3;
+}
+else
+{
+    위 조건이 전부 거짓일 때;
+}</pre>
+  <ul>
+    <li><code>else if</code>는 <b>여러 개</b> 이어 붙일 수 있어요.</li>
+    <li><code>else</code>는 <b>없어도 됩니다</b>. 필요할 때만 쓰세요.</li>
+    <li>조건은 <b>위에서부터 차례로</b> 검사해요. <b>처음으로 참이 되는 블록 하나만</b> 실행하고, 나머지는 검사하지도 않고 모두 건너뜁니다.</li>
+    <li>어느 것도 참이 아니면 <code>else</code>가 실행됩니다.</li>
+  </ul>
+  <div class="flow"><span>조건1?</span><i>거짓 →</i><span>조건2?</span><i>거짓 →</i><span>조건3?</span><i>거짓 →</i><span><code>else</code></span></div>
+  <div class="box tip"><b class="t">💡 비유 — 게임 보상 상자</b>"레벨 50 이상이면 전설 상자, 아니면 30 이상이면 희귀 상자, 아니면 일반 상자." 위에서부터 물어보다가 처음 맞는 것 하나만 받아요. 전설 상자를 받았다면 희귀 상자 조건은 더 이상 안 물어봅니다.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>소스로 읽어 보는 "순서의 함정"</h2>
+<pre class="cpp">int iNumber5 = 100;
+if (iNumber5 &lt; 25)                    // 거짓
+{ ... }
+else if (iNumber5 == 50)              // 거짓
+{ ... }
+else if (iNumber5 == 200)             // 거짓
+{ ... }
+else if (iNumber5 == 300) ...
+else if (iNumber5 == 100)             // 참  → 여기서 끝!
+{
+    std::cout &lt;&lt; "iNumber5는 100이랑 같아요" &lt;&lt; std::endl;
+}
+else if ((iNumber5 % 10) == 0)        // 참이지만 도달하지 못함
+{
+    std::cout &lt;&lt; "iNumber5는 10의 배수 입니다." &lt;&lt; std::endl;
+}</pre>
+<div class="term">iNumber5는 100이랑 같아요</div>
+  <ul>
+    <li><code>iNumber5 == 100</code>이 <b>참</b>이에요. 그래서 이 블록이 실행되고 <b>if 묶음 전체가 끝납니다</b>.</li>
+    <li>그 아래 <code>iNumber5 % 10 == 0</code>(10의 배수)도 100에게는 참이지만 <b>도달하지 못해서</b> 출력되지 않아요. 앞쪽 조건이 이미 참이었으니까요.</li>
+    <li>이렇게 <b>조건의 순서</b>에 따라 결과가 달라질 수 있어요. 더 좁고 구체적인 조건은 위에, 넓은 조건은 아래에 두는 게 안전합니다.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ 이런 실수를 조심해요</b>10의 배수 검사를 <code>iNumber5 / 10 == 10</code>처럼 <b>몫</b>으로 쓰면 100~109에서 참이 되어 버려요. 10의 배수는 <b>나머지</b>를 써서 <code>iNumber5 % 10 == 0</code>이라고 해야 합니다(5장 짝수 판별과 같은 원리). 또 넓은 조건(10의 배수)을 <code>iNumber5 == 100</code> 같은 좁은 조건보다 <b>위에</b> 두면 좁은 조건에 도달하지 못해요. 조건은 위에서부터 차례로 검사하니까요.</div>
+  <figure class="kd-figure">
+    <div class="kd-head"><strong>100도 10의 배수인데 왜 멈출까?</strong><button type="button" aria-haspopup="dialog" aria-label="100도 10의 배수인데 왜 멈출까? 확대">확대</button></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 233" role="img" aria-labelledby="kd-06-1-t kd-06-1-d" font-weight="600">
+      <title id="kd-06-1-t">100도 10의 배수인데 왜 멈출까?</title><desc id="kd-06-1-d">100은 일치 분기가 먼저 실행된다. 110으로 바꾸면 나머지 검사까지 내려가 10의 배수로 처리된다.</desc>
+      <defs><marker id="kd-06-1-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#929fac"/></marker></defs>
+      <rect x="51" y="13" width="258" height="42" rx="5" fill="#265ed3" stroke="#ffffff" stroke-opacity=".18"/><text x="180" y="34.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">앞 조건이 모두 거짓 · 100과 같나?</text><path d="M180 56C180 75 93 64 93 89" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-06-1-a)"/><rect x="14" y="91" width="158" height="38" rx="5" fill="#007c68" stroke="#ffffff" stroke-opacity=".18"/><text x="93" y="110.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">예 · 100</text><path d="M93 131L93 157" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-06-1-a)"/><rect x="14" y="159" width="158" height="56" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="93" y="176.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">같다는 문구 출력</text><text x="93" y="197.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">다음 검사 생략</text><path d="M180 56C180 75 267 64 267 89" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-06-1-a)"/><rect x="188" y="91" width="158" height="38" rx="5" fill="#a65408" stroke="#ffffff" stroke-opacity=".18"/><text x="267" y="110.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">아니요 · 110</text><path d="M267 131L267 157" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-06-1-a)"/><rect x="188" y="159" width="158" height="56" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="267" y="176.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">% 10 == 0 확인</text><text x="267" y="197.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">배수 문구 출력</text>
+    </svg>
+    <figcaption>왼쪽은 소스의 초깃값, 오른쪽은 110으로 바꾼 가정이에요. 먼저 참이 된 가지 하나만 실행돼요.</figcaption>
+  </figure>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>이제 계산기를 만들 수 있어요</h2>
+  <p class="lead">출력, 입력, 변수, 상수, 기본 자료형, 연산자, 조건문까지 배웠어요. 수업에서는 이것들을 모아 다음 실습을 했습니다.</p>
+  <div class="table-scroll"><table>
+    <tr><th>실습</th><th>내용</th><th>핵심</th></tr>
+    <tr><td>계산기</td><td>숫자 2개와 연산 번호(1 더하기, 2 곱하기, 3 나누기, 4 빼기, 5 나머지)를 입력받아 계산. 3번과 5번에서 두 번째 수가 0이면 계산하지 않고 "0으로 나눌 수 없습니다" 출력</td><td><code>if - else if</code>, <b>0 검사</b> (이어지는 실습 프로젝트 <b>1000_Calc</b>의 주제)</td></tr>
+    <tr><td>커피 주문</td><td>용돈 입력 → 메뉴(1~4) 선택 → 잔 수 입력. 돈이 부족하면 "잔액이 부족합니다". 잔 수가 0 이하면 "올바른 숫자를 입력해주세요", 없는 메뉴면 "맞는 메뉴를 골라주세요"</td><td>입력 검사 순서, 조건 조합</td></tr>
+    <tr><td>짝수 판별</td><td>숫자를 입력해서 짝수인지 판별</td><td><code>% 2 == 0</code></td></tr>
+    <tr><td>소수 판별</td><td>정수를 입력해서 소수인지 판별 (더 나아가 1~10000 사이 소수의 개수 구하기)</td><td>반복문이 필요해서 10장 이후에 도전</td></tr>
+  </table></div>
+  <div class="box ok"><b class="t">✅ 방어 코드</b>"0으로 나누기"처럼 <b>일어날 수 있는 오류를 미리 검사해서 막는 코드</b>를 방어 코드라고 해요. 입력이 이상할 때를 대비하는 습관은 8장에서도 다시 나옵니다.</div>
+</section>
+
+<section id="mistake">
+  <h2><span class="num">!</span>자주 하는 실수</h2>
+  <div class="table-scroll"><table>
+    <tr><th>실수</th><th>무슨 일이?</th><th>고치기</th></tr>
+    <tr><td><code>if (a = 10)</code></td><td><code>10</code>을 대입해서 조건이 항상 참. <code>a</code>도 바뀜</td><td><code>if (a == 10)</code></td></tr>
+    <tr><td><code>if (a == 10);</code> (끝에 세미콜론)</td><td>빈 문장이 <code>if</code>에 붙어서 아래 블록은 항상 실행됨</td><td><code>;</code>를 지우기</td></tr>
+    <tr><td><code>if (hp &gt; 0)</code> 아래 두 문장, 중괄호 없음</td><td>두 번째 문장은 조건과 상관없이 항상 실행</td><td><code>{ }</code>로 묶기</td></tr>
+    <tr><td><code>if (10 &lt; x &lt; 20)</code></td><td>문법은 맞지만 항상 참 (<code>10 &lt; x</code>가 0/1이 되어 20과 비교됨)</td><td>9장의 논리 연산자로 <code>x &gt; 10 &amp;&amp; x &lt; 20</code></td></tr>
+    <tr><td>넓은 조건을 <code>else if</code> 위쪽에 둠</td><td>아래 구체적인 조건에 도달하지 못함 (5번)</td><td>좁은 조건부터 위에 쓰기</td></tr>
+    <tr><td><code>else</code>를 <code>if</code> 없이 씀</td><td>짝이 없는 <code>else</code>라서 에러</td><td><code>else</code>는 항상 <code>if</code> 바로 뒤에</td></tr>
+  </table></div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">?</span>확인 문제</h2>
+  <ol class="quiz">
+    <li><span class="q">조건문이 하는 일을 한 문장으로 설명하세요.</span>
+      <details><summary>정답 보기</summary>조건이 참인지 거짓인지 판별해서, 실행할 코드 블록을 나누는(분기하는) 문법이에요.</details></li>
+    <li><span class="q">다음 코드의 출력은?<br><code>int x = 7; if (x &gt; 5) std::cout &lt;&lt; "A"; else std::cout &lt;&lt; "B";</code></span>
+      <details><summary>정답 보기</summary><code>A</code></details></li>
+    <li><span class="q">다음 코드의 출력은?<br><code>int x = 15;</code><br><code>if (x &gt; 10) std::cout &lt;&lt; "큼";</code><br><code>else if (x &gt; 5) std::cout &lt;&lt; "중간";</code><br><code>else std::cout &lt;&lt; "작음";</code></span>
+      <details><summary>정답 보기</summary><code>큼</code> — 첫 조건이 참이라 나머지는 검사하지 않아요. <code>중간</code>도 참이지만 출력되지 않습니다.</details></li>
+    <li><span class="q">비교할 때 <code>=</code>를 쓰면 왜 위험한가요?</span>
+      <details><summary>정답 보기</summary><code>=</code>는 대입이라서 변수 값이 바뀌고, 조건은 대입한 값(0이 아니면 참)으로 판단돼요. 비교는 <code>==</code>를 써야 합니다.</details></li>
+    <li><span class="q"><code>if</code> 아래 코드가 한 문장일 때 <code>{ }</code>를 생략할 수 있어요. 그래도 중괄호를 쓰라고 권하는 이유는?</span>
+      <details><summary>정답 보기</summary>나중에 문장을 추가했을 때 새 문장이 <code>if</code>에 속하지 않고 항상 실행되는 실수를 막을 수 있어서요.</details></li>
+    <li><span class="q">수 <code>n</code>이 짝수인지 검사하는 조건식을 쓰세요.</span>
+      <details><summary>정답 보기</summary><code>n % 2 == 0</code></details></li>
+  </ol>
+</section>
+
+<section id="lab">
+  <h2><span class="num">✎</span>실습 과제</h2>
+  <h3>과제 1. 던전 입장 가능한가?</h3>
+  <p>레벨을 입력받아 <code>if - else if - else</code>로 판정하세요. 50 이상이면 "보스방 입장 가능", 30 이상이면 "던전 입장 가능", 그 외에는 "필드에서 더 성장하세요"를 출력합니다.</p>
+<div class="term">레벨을 입력하세요: <span style="color:#ffcb6b">35</span>
+던전 입장 가능</div>
+  <p><small>(입력은 예시입니다.)</small></p>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int level = 0;
+    std::cout &lt;&lt; "레벨을 입력하세요: ";
+    std::cin &gt;&gt; level;
+
+    if (level &gt;= 50)
+    {
+        std::cout &lt;&lt; "보스방 입장 가능\n";
+    }
+    else if (level &gt;= 30)
+    {
+        std::cout &lt;&lt; "던전 입장 가능\n";
+    }
+    else
+    {
+        std::cout &lt;&lt; "필드에서 더 성장하세요\n";
+    }
+    return 0;
+}</pre>
+    <p><small>순서를 거꾸로 <code>level &gt;= 30</code>부터 쓰면 레벨 60도 "던전 입장 가능"이 나와요. 5번의 순서 함정과 같은 이유입니다.</small></p></details>
+
+  <h3>과제 2. 공격이 막혔나?</h3>
+  <p>공격력과 방어력을 입력받으세요. <b>데미지 = 공격력 - 방어력</b>이 0 이하이면 "공격이 막혔습니다"를, 아니면 "데미지: ○○"를 출력합니다.</p>
+<div class="term">공격력 방어력을 입력하세요: <span style="color:#ffcb6b">80 100</span>
+공격이 막혔습니다</div>
+  <p><small>(입력은 예시입니다. <code>120 45</code>를 입력하면 <code>데미지: 75</code>가 나와요.)</small></p>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int atk = 0;
+    int def = 0;
+    std::cout &lt;&lt; "공격력 방어력을 입력하세요: ";
+    std::cin &gt;&gt; atk &gt;&gt; def;
+
+    int damage = atk - def;
+    if (damage &lt;= 0)
+    {
+        std::cout &lt;&lt; "공격이 막혔습니다\n";
+    }
+    else
+    {
+        std::cout &lt;&lt; "데미지: " &lt;&lt; damage &lt;&lt; "\n";
+    }
+    return 0;
+}</pre></details>
+
+  <h3>과제 3. 아이템 상점 (도전)</h3>
+  <p>수업 소스의 "커피 주문하기"를 게임 상점으로 바꿔 봅니다. 보유 골드를 입력받고 메뉴를 고르세요(1. 포션 500골드, 2. 엘릭서 1500골드, 3. 마법 스크롤 3000골드). 이어서 개수를 입력받아 아래 규칙대로 출력합니다.</p>
+  <ul>
+    <li>메뉴에 없는 번호면 "맞는 메뉴를 골라주세요."</li>
+    <li>개수가 0 이하이면 "올바른 숫자를 입력해주세요."</li>
+    <li>총 금액이 보유 골드보다 크면 "잔액이 부족합니다."</li>
+    <li>그 외에는 "구매했습니다. 남은 골드: ○○"</li>
+  </ul>
+<div class="term">보유 골드: <span style="color:#ffcb6b">5000</span>
+1. 포션(500)  2. 엘릭서(1500)  3. 마법 스크롤(3000)
+번호를 고르세요: <span style="color:#ffcb6b">2</span>
+몇 개를 구매하시겠습니까? <span style="color:#ffcb6b">3</span>
+구매했습니다. 남은 골드: 500</div>
+  <p><small>(입력은 예시입니다.)</small></p>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int gold = 0;
+    int choice = 0;
+    int count = 0;
+    int price = 0;
+
+    std::cout &lt;&lt; "보유 골드: ";
+    std::cin &gt;&gt; gold;
+    std::cout &lt;&lt; "1. 포션(500)  2. 엘릭서(1500)  3. 마법 스크롤(3000)\n";
+    std::cout &lt;&lt; "번호를 고르세요: ";
+    std::cin &gt;&gt; choice;
+
+    if (choice == 1)
+        price = 500;
+    else if (choice == 2)
+        price = 1500;
+    else if (choice == 3)
+        price = 3000;
+    else
+    {
+        std::cout &lt;&lt; "맞는 메뉴를 골라주세요.\n";
+        return 0;
+    }
+
+    std::cout &lt;&lt; "몇 개를 구매하시겠습니까? ";
+    std::cin &gt;&gt; count;
+
+    if (count &lt;= 0)
+    {
+        std::cout &lt;&lt; "올바른 숫자를 입력해주세요.\n";
+    }
+    else if (gold &lt; price * count)
+    {
+        std::cout &lt;&lt; "잔액이 부족합니다.\n";
+    }
+    else
+    {
+        std::cout &lt;&lt; "구매했습니다. 남은 골드: " &lt;&lt; gold - price * count &lt;&lt; "\n";
+    }
+    return 0;
+}</pre></details>
+</section>
+
+<footer>C++ 기초 · 6장 조건문 · 이전 장: 연산자 · 다음 장: 컴파일과 메모리</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const KW = /^(int|float|double|char|bool|void|return|namespace|using|const|auto|if|else|for|while|class|struct)$/;
+  const FN = /^(printf|main|cout|cin|endl|std|scanf_s|scanf|sizeof)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function hlString(raw){
+    return '<span class="tk-s">' + esc(raw).replace(/(\\[ntr"\\'0]|%\.?\d*[dfcs])/g,'<span class="tk-e">$1</span>') + '</span>';
+  }
+  function hl(src){
+    let out='', i=0;
+    while(i<src.length){
+      const rest=src.slice(i);
+      let m;
+      if(m=rest.match(/^\/\*[\s\S]*?\*\//)||(m=rest.match(/^\/\/[^\n]*/))){out+='<span class="tk-c">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^#\w+/)){out+='<span class="tk-p">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^"(?:\\.|[^"\\\n])*"/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^'(?:\\.|[^'\\\n])*'/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^\d+(?:\.\d+)?f?/)){out+='<span class="tk-n">'+m[0]+'</span>';}
+      else if(m=rest.match(/^[A-Za-z_]\w*/)){
+        const w=m[0];
+        out+= KW.test(w)?'<span class="tk-k">'+w+'</span>': FN.test(w)?'<span class="tk-f">'+w+'</span>': w;
+      }
+      else {m=[rest[0]];out+=esc(m[0]);}
+      i+=m[0].length;
+    }
+    return out;
+  }
+  document.querySelectorAll('pre.cpp').forEach(pre=>{
+    const raw=pre.textContent;
+    pre.innerHTML='<code>'+hl(raw)+'</code>';
+    const b=document.createElement('button');
+    b.className='copy';b.textContent='복사';
+    b.onclick=()=>{navigator.clipboard.writeText(raw).then(()=>{b.textContent='복사됨!';setTimeout(()=>b.textContent='복사',1200);});};
+    pre.appendChild(b);
+  });
+})();
+</script>
+<dialog class="kd-view" aria-labelledby="kd-heading">
+  <div class="kd-head"><strong id="kd-heading"></strong>
+    <button type="button" aria-label="그림 축소">−</button><button type="button" aria-label="그림 확대">+</button>
+    <button type="button">맞춤</button><button type="button">닫기</button>
+  </div>
+  <div class="kd-canvas" tabindex="0" aria-label="확대한 그림을 스크롤해서 보기"></div>
+</dialog>
+<script>
+(()=>{
+  const view=document.querySelector('.kd-view'), canvas=view.querySelector('.kd-canvas');
+  const [less,more,fit,close]=view.querySelectorAll('button');
+  let source,svg,focusButton,scale;
+  function resize(next){
+    scale=Math.min(3,Math.max(1,next));
+    const ratio=svg.viewBox.baseVal.width/svg.viewBox.baseVal.height;
+    const cap=parseFloat(getComputedStyle(view).maxHeight)-view.querySelector('.kd-head').offsetHeight-5;
+    const full=Math.min(canvas.clientWidth,Math.floor(Math.max(120,cap)*ratio));
+    svg.style.width=Math.round(full*scale)+'px';
+    canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;
+    canvas.scrollTop=0;
+    less.disabled=scale===1;
+    more.disabled=scale===3;
+  }
+  document.querySelectorAll('.kd-figure').forEach(fig=>{
+    const button=fig.querySelector('button');
+    button.onclick=()=>{
+      focusButton=button;
+      source=fig;
+      svg=fig.querySelector('svg');
+      view.querySelector('strong').textContent=fig.querySelector('strong').textContent;
+      fig.style.minHeight=fig.offsetHeight+'px';
+      canvas.append(svg);
+      view.showModal();
+      resize(1);
+      close.focus({preventScroll:true});
+    };
+  });
+  window.addEventListener('resize',()=>{if(view.open)resize(scale)});
+  more.onclick=()=>resize(scale+.5);
+  less.onclick=()=>resize(scale-.5);
+  fit.onclick=()=>resize(1);
+  close.onclick=()=>view.close();
+  view.onclick=e=>{if(e.target===view)view.close()};
+  view.onclose=()=>{
+    svg.removeAttribute('style');
+    source.querySelector('figcaption').before(svg);
+    source.style.minHeight='';
+    focusButton.focus({preventScroll:true});
+  };
+})();
+</script>
+</body>
+</html>
