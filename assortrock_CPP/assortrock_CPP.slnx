@@ -3,5 +3,8 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="03_operator/03_operator.vcxproj" Id="3b7cac6b-c111-4122-ba88-5b5f4fbd1e16" />
   <Project Path="assortrock_CPP/assortrock_CPP.vcxproj" Id="da226c72-601c-4877-924a-14a77b2fa985" />
+  <Project Path="Condition/Condition.vcxproj" Id="b3280852-9f6a-48fb-9890-567efbde952d" />
+  <Project Path="Scanf/Scanf.vcxproj" Id="d2938cbb-ae08-4fb7-bdc1-b72dc0575111" />
 </Solution>

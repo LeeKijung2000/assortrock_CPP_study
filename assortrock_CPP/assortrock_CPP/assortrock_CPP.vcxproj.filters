@@ -18,7 +18,7 @@
     <ClCompile Include="coffee.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
-    <ClCompile Include="assortrock_CPP.cpp">
+    <ClCompile Include="print.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
   </ItemGroup>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 기초 2장 — 주석과 입력 (scanf_s · cin)</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1d2433; --sub:#5b6474; --line:#e4e0d6;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --warn:#c2410c; --warn-soft:#fff1e8;
+    --ok:#0f766e; --ok-soft:#e6f6f3;
+    --code-bg:#1e2230; --code-ink:#e6e9f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px 1fr;max-width:1180px;margin:0 auto;gap:32px;padding:32px 24px 80px}
+  nav{position:sticky;top:24px;align-self:start;font-size:14px}
+  nav .chap{font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+  nav h2{font-size:18px;margin:4px 0 16px}
+  nav a{display:block;color:var(--sub);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+  nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+  main{min-width:0}
+  header.hero{background:var(--ink);color:#fff;border-radius:18px;padding:36px 36px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+  header.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:3px 12px;border-radius:99px;font-size:13px;letter-spacing:.08em}
+  header.hero h1{font-size:34px;margin:14px 0 6px;line-height:1.3}
+  header.hero p{margin:0;color:#c7cde0}
+  header.hero .deco{position:absolute;right:28px;top:22px;font-family:Consolas,monospace;font-size:64px;color:rgba(255,255,255,.07);font-weight:700}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:22px}
+  section h2{margin:0 0 6px;font-size:23px;display:flex;align-items:center;gap:12px}
+  section h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+  section h3{font-size:17px;margin:22px 0 6px}
+  .lead{color:var(--sub);margin-top:0}
+  code{font-family:"D2Coding",Consolas,"Courier New",monospace;background:#eef0f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow:auto;font-size:14px;line-height:1.65;margin:12px 0;position:relative}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);color:#cfd5e6;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.2)}
+  .tk-c{color:#7f8aa3;font-style:italic}
+  .tk-s{color:#a5d6a7}
+  .tk-k{color:#82aaff;font-weight:600}
+  .tk-p{color:#f78c6c}
+  .tk-n{color:#ffcb6b}
+  .tk-e{color:#ff9cac;font-weight:700}
+  .tk-f{color:#c792ea}
+  .term{background:#0d1117;color:#d1fadf;border-radius:12px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;white-space:pre;overflow:auto;margin:12px 0}
+  .term::before{content:"▶ 실행 결과";display:block;color:#6b7a90;font-size:12px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#faf9f6;font-size:13px;color:var(--sub);letter-spacing:.04em}
+  td code{white-space:nowrap}
+  .box{border-radius:12px;padding:14px 18px;margin:14px 0}
+  .box b.t{display:block;margin-bottom:2px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+  .ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .goal{background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .goal .i{font-size:22px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vs > div{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .vs h4{margin:0 0 6px}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .flow span{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+  .flow i{color:var(--sub);font-style:normal}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fcfbf8}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:8px}
+  .q{font-weight:600}
+  ol.quiz{padding-left:20px}
+  ol.quiz li{margin-bottom:14px}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:30px}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}.vs{grid-template-columns:1fr}}
+  @media print{nav,.copy{display:none}.wrap{grid-template-columns:1fr}section{break-inside:avoid}body{background:#fff}}
+  header.hero code{background:rgba(255,255,255,.14);color:#fff}
+  .table-scroll{display:contents}
+  @media screen and (max-width:1180px){
+    .table-scroll{display:block;overflow-x:auto;margin:12px 0}
+    .table-scroll table{margin:0}
+    .vs>div{min-width:0;overflow-wrap:anywhere}
+  }
+  @media screen and (max-width:860px){
+    main,nav{overflow-wrap:anywhere}
+    section h2{display:block}
+    section h2 .num{margin-right:12px;vertical-align:middle}
+    .flow>span{min-width:0}
+    .flow>span{max-width:100%}
+    .table-scroll th,.table-scroll td{min-width:6em}
+    pre.cpp{padding-top:46px}
+  }
+  @media screen and (max-width:540px){
+    .wrap{padding-inline:12px}
+    section{padding-inline:16px}
+    header.hero{padding-inline:20px}
+    th,td{padding-inline:8px}
+    section ul,section ol{padding-left:22px}
+  }
+  /* KDT 그림 */
+  .kd-figure,.kd-view{background:#191e25;color:#f0f4fb;border:1px solid #303944;border-radius:13px;overflow-wrap:anywhere}
+  .kd-figure{margin:20px auto;max-width:680px;break-inside:avoid}
+  .kd-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px 4px;line-height:1.5}
+  .kd-head strong{font-size:16px}
+  .kd-figure svg,.kd-view svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto;font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif}
+  .kd-figure figcaption{font-size:14px;line-height:1.65;color:#d2dbe8;margin:2px 15px 0;padding:12px 0 15px;border-top:1px solid #35404b}
+  .kd-head button{background:#283342;border:1px solid #576877;border-radius:8px;padding:7px 12px;min-height:40px;color:#f5f8ff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;flex:none}
+  .kd-head button:hover,.kd-head button:focus-visible{background:#265ed3;outline:2px solid #97c3ff}
+  .kd-view{width:min(96vw,1080px);max-width:96vw;max-height:94vh;max-height:94dvh;padding:0;margin:auto}
+  .kd-view[open]{display:flex;flex-direction:column}
+  .kd-view .kd-head button:disabled{opacity:.55;cursor:default}
+  .kd-view::backdrop{background:rgba(5,9,16,.82)}
+  .kd-view .kd-head{flex:none;flex-wrap:wrap;padding:10px 12px;gap:6px;border-bottom:1px solid #35404b}
+  .kd-view strong{margin-right:auto}
+  .kd-view .kd-canvas{overflow:auto;overscroll-behavior:contain;min-height:0}
+  .kd-view svg{max-width:none}
+  @media(max-width:540px){.kd-figure{margin-inline:-8px}.kd-view strong{flex-basis:100%}.kd-head{padding-inline:10px}}
+  @media print{.kd-figure{print-color-adjust:exact}.kd-head button,.kd-view[open]{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="chap">CHAPTER 02</div>
+  <h2>주석과 입력</h2>
+  <a href="#goal">학습 목표</a>
+  <a href="#full">전체 코드</a>
+  <a href="#s1">1. 주석</a>
+  <a href="#s2">2. 변수 맛보기</a>
+  <a href="#s3">3. scanf_s 숫자 입력</a>
+  <a href="#s4">4. 문자열 입력</a>
+  <a href="#s5">5. std::cin</a>
+  <a href="#s6">6. 여러 개 입출력</a>
+  <a href="#s7">7. VS 단축키</a>
+  <a href="#mistake">자주 하는 실수</a>
+  <a href="#quiz">확인 문제</a>
+  <a href="#lab">실습 과제</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="deco">scanf_s();</div>
+  <span class="tag">C++ 기초 · 2장</span>
+  <h1>주석 달기와<br>키보드로 입력받기</h1>
+  <p>1장에서는 화면에 <b>출력</b>만 했어요. 이번엔 사용자가 키보드로 친 값을 <b>입력</b>받아 봅니다.</p>
+</header>
+
+<section id="goal">
+  <h2><span class="num">★</span>학습 목표</h2>
+  <div class="goals">
+    <div class="goal"><div class="i">💬</div><b>주석</b><br><code>//</code>와 <code>/* */</code>의 차이를 안다</div>
+    <div class="goal"><div class="i">📦</div><b>변수 맛보기</b><br>입력값을 담을 그릇을 만든다</div>
+    <div class="goal"><div class="i">⌨️</div><b>입력</b><br><code>scanf_s</code>와 <code>std::cin</code>으로 값을 받는다</div>
+    <div class="goal"><div class="i">🔢</div><b>여러 개 입출력</b><br>한 줄에 값 여러 개를 주고받는다</div>
+  </div>
+</section>
+
+<section id="full">
+  <h2><span class="num">0</span>오늘의 전체 코드</h2>
+  <p class="lead">수업 중에는 단계별로 주석을 풀어 가며 실행합니다. 아래는 주석을 다 푼 정리본이에요.</p>
+<pre class="cpp">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+
+int main()
+{
+    // 한 줄 주석
+    /*
+     * 여러 줄 주석
+     */
+
+    // ① 숫자 하나 입력
+    printf("숫자를 하나 입력해주세요.\n");
+    int Number = 0;
+    scanf_s("%d", &amp;Number);
+    printf("입력한 숫자는 %d 입니다.\n", Number);
+
+    // ② 문자열 입력
+    printf("문자열을 하나 입력해주세요.\n");
+    char name[255] = {};
+    scanf_s("%254s", name, static_cast&lt;unsigned&gt;(sizeof name));
+    printf("입력한 문자열은 %s 입니다.\n", name);
+
+    // ③ C++ 스타일 입력
+    std::cout &lt;&lt; "=====================C++ 스타일===================" &lt;&lt; std::endl;
+    std::cout &lt;&lt; "숫자를 하나 입력해주세요!" &lt;&lt; std::endl;
+    std::cin &gt;&gt; Number;
+    std::cout &lt;&lt; "입력한 숫자는" &lt;&lt; Number &lt;&lt; "입니다." &lt;&lt; std::endl;
+
+    // ④ 여러 개 출력
+    printf("숫자들은 %d, %d, %d\n", 10, 20, 30);
+
+    // ⑤ 여러 개 입력
+    printf("숫자를 입력해주세요..!");
+    int Number1 = 0;
+    int Number2 = 0;
+    int Number3 = 0;
+    if (scanf_s("%d %d %d", &amp;Number1, &amp;Number2, &amp;Number3) == 3)
+    {
+        printf("숫자들은 %d, %d, %d\n", Number1, Number2, Number3);
+    }
+
+    return 0;
+}</pre>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>주석 — 실행되지 않는 메모</h2>
+  <p class="lead">주석은 사람이 읽으라고 남기는 메모예요. 컴파일할 때 <b>통째로 무시</b>되므로 프로그램에 아무 영향이 없습니다.</p>
+<pre class="cpp">// 한 줄 주석: 이 기호부터 그 줄 끝까지 주석
+
+/*
+ * 여러 줄 주석: 이 영역 안에 있는 것들은
+ * 몇 줄이든 전부 주석
+ */
+
+int a = 10; // 코드 뒤에 붙여 써도 돼요</pre>
+  <div class="table-scroll"><table>
+    <tr><th>종류</th><th>표기</th><th>범위</th><th>언제 쓰나</th></tr>
+    <tr><td>한 줄 주석</td><td><code>//</code></td><td>그 줄 끝까지</td><td>짧은 설명, 코드 한 줄 끄기</td></tr>
+    <tr><td>여러 줄 주석</td><td><code>/* ... */</code></td><td><code>/*</code>부터 <code>*/</code>까지</td><td>긴 설명, 큰 덩어리 끄기</td></tr>
+  </table></div>
+  <h3>주석의 두 가지 용도</h3>
+  <div class="vs">
+    <div><h4>📝 설명 남기기</h4>"이 코드가 왜 이렇게 생겼는지"를 나중의 나, 동료에게 알려 줘요.</div>
+    <div><h4>🔇 코드 잠깐 끄기</h4>지우지 않고 실행만 막아 둡니다. 오늘 수업처럼 단계별로 켰다 껐다 할 때 편해요.</div>
+  </div>
+  <div class="box warn"><b class="t">⚠️ 여러 줄 주석은 겹칠 수 없어요</b><code>/* 바깥 /* 안쪽 */ 여기는? */</code> → 첫 번째 <code>*/</code>에서 주석이 끝나 버려서 "여기는? */"가 코드로 읽히고 에러가 납니다.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>변수 맛보기 — 값을 담는 그릇</h2>
+  <p class="lead">입력받은 값은 어딘가에 <b>저장</b>해야 다시 쓸 수 있어요. 그 저장 공간이 <b>변수</b>입니다. 자세한 건 다음 장에서 배우고, 오늘은 모양만 익혀요.</p>
+<pre class="cpp">int Number = 0;</pre>
+  <div class="flow"><span><code>int</code><br><small>자료형: 정수를 담는다</small></span><span><code>Number</code><br><small>변수 이름</small></span><span><code>= 0</code><br><small>처음 값(초기화)</small></span><span><code>;</code><br><small>문장 끝</small></span></div>
+  <div class="box tip"><b class="t">💡 왜 <code>= 0</code>을 붙일까?</b>처음 값을 안 넣으면 그 자리에 있던 <b>쓰레기 값</b>이 들어 있어요. 입력이 실패하면 그 이상한 값이 그대로 출력될 수 있으니, 항상 초기화하는 습관을 들입시다.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span><code>scanf_s</code> — 숫자 입력받기 (C 스타일)</h2>
+<pre class="cpp">printf("숫자를 하나 입력해주세요.\n");
+int Number = 0;
+scanf_s("%d", &amp;Number);
+printf("입력한 숫자는 %d 입니다.\n", Number);</pre>
+<div class="term">숫자를 하나 입력해주세요.
+<span style="color:#ffcb6b">7</span>
+입력한 숫자는 7 입니다.</div>
+  <p><small>노란색은 사용자가 키보드로 친 값이에요. 입력 후 <b>Enter</b>를 눌러야 다음으로 넘어갑니다.</small></p>
+  <ul>
+    <li><code>printf</code>의 반대예요. <code>printf</code>는 값을 <b>화면으로 내보내고</b>, <code>scanf_s</code>는 키보드에서 값을 <b>받아 옵니다</b>.</li>
+    <li>서식 지정자는 1장과 똑같이 <code>%d</code>(정수), <code>%f</code>(실수) 등을 씁니다.</li>
+    <li><b><code>&amp;Number</code></b>: 변수 앞의 <code>&amp;</code>는 "이 변수가 있는 <b>위치(주소)</b>"라는 뜻이에요. <code>scanf_s</code>는 "어디에 넣을지" 알아야 값을 넣을 수 있어서 주소를 넘겨줍니다.</li>
+  </ul>
+  <div class="vs">
+    <div><h4>printf → 값을 줌</h4><code>printf("%d", Number);</code><br><small>값만 있으면 됨 → <code>&amp;</code> 없음</small></div>
+    <div><h4>scanf_s → 값을 넣음</h4><code>scanf_s("%d", &amp;Number);</code><br><small>넣을 위치가 필요 → <code>&amp;</code> 필요</small></div>
+  </div>
+  <div class="box tip"><b class="t">💡 <code>scanf</code>가 아니라 <code>scanf_s</code>인 이유</b>원래 C 함수는 <code>scanf</code>인데, 입력이 너무 길면 메모리를 넘어 써 버리는 위험이 있어요. Visual Studio는 이걸 막으려고 안전한 버전 <code>scanf_s</code>를 쓰게 하고, 그냥 <code>scanf</code>를 쓰면 <b>C4996 에러</b>를 냅니다. 단, <code>scanf_s</code>는 Visual Studio(MSVC) 전용이라 다른 컴파일러에서는 안 될 수 있어요.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>문자열 입력받기</h2>
+<pre class="cpp">printf("문자열을 하나 입력해주세요.\n");
+char name[255] = {};
+scanf_s("%254s", name, static_cast&lt;unsigned&gt;(sizeof name));
+printf("입력한 문자열은 %s 입니다.\n", name);</pre>
+<div class="term">문자열을 하나 입력해주세요.
+<span style="color:#ffcb6b">Hello</span>
+입력한 문자열은 Hello 입니다.</div>
+  <ul>
+    <li><b><code>char name[255] = {};</code></b>: 문자를 255칸 담을 수 있는 그릇이에요(<b>배열</b>). 배열은 나중에 자세히 배우니 지금은 "문자열 그릇"으로만 기억하세요. <code>= {}</code>는 전부 0으로 비워 두는 초기화입니다.</li>
+    <li><code>%254s</code>는 최대 254바이트를 읽고 마지막 한 칸은 문자열 끝을 표시하는 데 써요. MSVC의 <code>scanf_s</code>에는 배열 크기 <code>sizeof name</code>(255)도 <code>unsigned</code>로 바꿔서 넘겨요.</li>
+    <li><b><code>&amp;</code>가 없어요!</b> 배열 이름 <code>name</code>은 그 자체가 이미 위치(주소)를 뜻하기 때문이에요. (포인터 단원에서 자세히)</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ <code>%s</code>는 띄어쓰기에서 끊겨요</b><code>홍 길동</code>을 입력하면 <code>name</code>에는 <b>"홍"</b>만 들어갑니다. <code>%s</code>는 공백, 탭, 엔터를 만나면 거기까지만 읽어요.</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span><code>std::cin</code> — 입력받기 (C++ 스타일)</h2>
+<pre class="cpp">std::cout &lt;&lt; "숫자를 하나 입력해주세요!" &lt;&lt; std::endl;
+std::cin &gt;&gt; Number;
+std::cout &lt;&lt; "입력한 숫자는" &lt;&lt; Number &lt;&lt; "입니다." &lt;&lt; std::endl;</pre>
+<div class="term">숫자를 하나 입력해주세요!
+<span style="color:#ffcb6b">42</span>
+입력한 숫자는42입니다.</div>
+  <ul>
+    <li><b><code>std::cin</code></b>: <code>std::cout</code>의 짝꿍. <b>c</b>haracter <b>in</b>put.</li>
+    <li><b>화살표 방향</b>으로 기억하세요. <code>cout &lt;&lt;</code>는 값이 화면 쪽으로, <code>cin &gt;&gt;</code>는 키보드에서 변수 쪽으로 흘러갑니다.</li>
+    <li><code>%d</code>나 <code>&amp;</code>가 필요 없어요. 변수의 자료형을 보고 알아서 맞춰 넣어 줍니다.</li>
+    <li><b><code>std::endl</code></b>: 줄 바꿈. <code>"\n"</code>과 비슷한데, 화면에 <b>바로 내보내기(flush)</b>까지 해 줘요. 보통은 <code>"\n"</code>으로 충분합니다.</li>
+  </ul>
+  <div class="flow"><span>키보드</span><i>→</i><span><code>std::cin &gt;&gt;</code></span><i>→</i><span><code>Number</code></span><i>→</i><span><code>std::cout &lt;&lt;</code></span><i>→</i><span>화면</span></div>
+  <div class="table-scroll"><table>
+    <tr><th></th><th>C 스타일</th><th>C++ 스타일</th></tr>
+    <tr><td>출력</td><td><code>printf("%d", n);</code></td><td><code>std::cout &lt;&lt; n;</code></td></tr>
+    <tr><td>입력</td><td><code>scanf_s("%d", &amp;n);</code></td><td><code>std::cin &gt;&gt; n;</code></td></tr>
+    <tr><td>서식 지정자</td><td>필요</td><td>필요 없음</td></tr>
+    <tr><td><code>&amp;</code></td><td>필요</td><td>필요 없음</td></tr>
+  </table></div>
+  <div class="box warn"><b class="t">⚠️ 띄어쓰기 다시 한번</b>출력이 <b>입력한 숫자는42입니다.</b>로 붙어서 나와요. <code>"입력한 숫자는 " &lt;&lt; Number &lt;&lt; " 입니다."</code>처럼 공백을 직접 넣어야 합니다.</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>여러 개 출력하고 입력받기</h2>
+  <h3>여러 개 출력</h3>
+<pre class="cpp">printf("숫자들은 %d, %d, %d\n", 10, 20, 30);</pre>
+<div class="term">숫자들은 10, 20, 30</div>
+  <p>서식 지정자 순서대로 뒤의 값이 <b>왼쪽부터 하나씩</b> 들어가요. 지정자 개수와 값 개수가 같아야 합니다.</p>
+  <div class="flow"><span><code>%d</code> ← 10</span><span><code>%d</code> ← 20</span><span><code>%d</code> ← 30</span></div>
+
+  <h3>여러 개 입력</h3>
+<pre class="cpp">printf("숫자를 입력해주세요..!");
+int Number1 = 0;
+int Number2 = 0;
+int Number3 = 0;
+
+if (scanf_s("%d %d %d", &amp;Number1, &amp;Number2, &amp;Number3) == 3)
+{
+    printf("숫자들은 %d, %d, %d\n", Number1, Number2, Number3);
+}</pre>
+<div class="term">숫자를 입력해주세요..!<span style="color:#ffcb6b">10 20 30</span>
+숫자들은 10, 20, 30</div>
+  <ul>
+    <li>입력할 때는 값 사이를 <b>띄어쓰기</b>로 구분하고 마지막에 Enter. 엔터로 하나씩 쳐도 돼요.</li>
+    <li>안내 문구에 <code>\n</code>이 없어서 커서가 <b>같은 줄</b>에서 입력을 기다립니다. 일부러 이렇게 쓰기도 해요.</li>
+    <li>C++ 스타일로는 <code>std::cin &gt;&gt; Number1 &gt;&gt; Number2 &gt;&gt; Number3;</code> 한 줄이면 됩니다.</li>
+  </ul>
+  <div class="box tip"><b class="t">🤔 숫자 대신 글자를 치면?</b><code>scanf_s</code>는 값을 몇 개 저장했는지 알려 줘요. <code>1 x 3</code>을 입력하면 첫 번째 정수만 읽어 1을 반환합니다. <code>== 3</code> 조건을 만족하지 않으므로 입력 결과는 출력하지 않아요.</div>
+  <figure class="kd-figure">
+    <div class="kd-head"><strong>입력한 칸과 읽은 값의 차이</strong><button type="button" aria-haspopup="dialog" aria-label="입력한 칸과 읽은 값의 차이 확대">확대</button></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 233" role="img" aria-labelledby="kd-02-1-t kd-02-1-d" font-weight="600">
+      <title id="kd-02-1-t">입력한 칸과 읽은 값의 차이</title><desc id="kd-02-1-d">숫자 세 개를 모두 읽으면 결과를 출력한다. 1 x 3은 한 개만 성공해서 결과 줄을 출력하지 않는다.</desc>
+      <defs><marker id="kd-02-1-a" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6Z" fill="#929fac"/></marker></defs>
+      <rect x="51" y="13" width="258" height="42" rx="5" fill="#265ed3" stroke="#ffffff" stroke-opacity=".18"/><text x="180" y="34.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">정수 세 개 읽기 · 입력 예시</text><path d="M180 56C180 75 93 64 93 89" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-02-1-a)"/><rect x="14" y="91" width="158" height="38" rx="5" fill="#007c68" stroke="#ffffff" stroke-opacity=".18"/><text x="93" y="110.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">1  2  3</text><path d="M93 131L93 157" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-02-1-a)"/><rect x="14" y="159" width="158" height="56" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="93" y="176.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">반환값 3</text><text x="93" y="197.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">세 수 출력</text><path d="M180 56C180 75 267 64 267 89" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-02-1-a)"/><rect x="188" y="91" width="158" height="38" rx="5" fill="#c53239" stroke="#ffffff" stroke-opacity=".18"/><text x="267" y="110.0" fill="#f5f7fc" font-size="16" text-anchor="middle" dominant-baseline="central">1  x  3</text><path d="M267 131L267 157" fill="none" stroke="#929fac" stroke-width="1.65" stroke-linejoin="round" marker-end="url(#kd-02-1-a)"/><rect x="188" y="159" width="158" height="56" rx="5" fill="#293039" stroke="#ffffff" stroke-opacity=".18"/><text x="267" y="176.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">반환값 1</text><text x="267" y="197.5" fill="#f5f7fc" font-size="15" text-anchor="middle" dominant-baseline="central">결과 출력 생략</text>
+    </svg>
+    <figcaption>첫 번째 숫자를 읽은 뒤 x를 만나면 거기서 멈춰요. 조건식은 입력한 글자 수가 아니라 저장한 정수 개수를 확인해요.</figcaption>
+  </figure>
+</section>
+
+<section id="s7">
+  <h2><span class="num">7</span>Visual Studio 주석 단축키</h2>
+  <div class="table-scroll"><table>
+    <tr><th>단축키</th><th>기능</th></tr>
+    <tr><td><code>Ctrl + K</code>, <code>Ctrl + C</code></td><td>선택한 줄들을 한 번에 주석 처리 (<b>C</b>omment)</td></tr>
+    <tr><td><code>Ctrl + K</code>, <code>Ctrl + U</code></td><td>선택한 줄들의 주석 풀기 (<b>U</b>ncomment)</td></tr>
+  </table></div>
+  <p><code>Ctrl</code>을 누른 채로 <code>K</code>, 이어서 <code>C</code>(또는 <code>U</code>)를 차례로 누르면 됩니다.</p>
+  <div class="box tip"><b class="t">💡 <code>////</code>는 왜 생길까?</b>이미 주석인 줄을 포함해서 <code>Ctrl+K, C</code>를 하면 <code>//</code>가 한 번 더 붙어 <code>////</code>가 돼요. <code>Ctrl+K, U</code>를 한 번 하면 한 겹만 벗겨지니, 원래 주석이던 줄은 그대로 주석으로 남습니다.</div>
+</section>
+
+<section id="mistake">
+  <h2><span class="num">!</span>자주 하는 실수</h2>
+  <div class="table-scroll"><table>
+    <tr><th>실수</th><th>무슨 일이?</th><th>고치기</th></tr>
+    <tr><td><code>scanf_s("%d", Number);</code></td><td><code>&amp;</code>를 빼서 프로그램이 멈추거나 튕김</td><td><code>&amp;Number</code></td></tr>
+    <tr><td><code>scanf("%d", &amp;n);</code></td><td>VS에서 C4996 에러</td><td><code>scanf_s</code> 사용</td></tr>
+    <tr><td><code>scanf_s("%s", name);</code></td><td>크기 인자가 없어서 입력이 제대로 안 들어감</td><td><code>scanf_s("%254s", name, static_cast&lt;unsigned&gt;(sizeof name));</code></td></tr>
+    <tr><td><code>scanf_s("%d\n", &amp;n);</code></td><td>Enter를 쳐도 계속 입력을 기다림</td><td>입력 서식엔 <code>\n</code> 넣지 않기</td></tr>
+    <tr><td><code>std::cin &lt;&lt; n;</code></td><td>화살표 방향이 반대라 에러</td><td><code>std::cin &gt;&gt; n;</code></td></tr>
+    <tr><td><code>int n;</code> (초기화 안 함)</td><td>입력 실패 시 쓰레기 값 출력</td><td><code>int n = 0;</code></td></tr>
+  </table></div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">?</span>확인 문제</h2>
+  <ol class="quiz">
+    <li><span class="q">한 줄 주석과 여러 줄 주석의 표기를 각각 쓰세요.</span>
+      <details><summary>정답 보기</summary>한 줄: <code>//</code>, 여러 줄: <code>/* ... */</code></details></li>
+    <li><span class="q"><code>scanf_s("%d", &amp;Number);</code>에서 <code>&amp;</code>는 왜 붙일까요?</span>
+      <details><summary>정답 보기</summary>값을 <b>넣을 위치(주소)</b>를 알려 주기 위해서입니다. <code>scanf_s</code>는 그 위치에 입력값을 써 넣어요.</details></li>
+    <li><span class="q">문자열을 입력받을 때 <code>name</code> 앞에는 왜 <code>&amp;</code>가 없을까요? 대신 무엇을 꼭 넘겨야 하나요?</span>
+      <details><summary>정답 보기</summary>배열 이름이 이미 위치(주소)를 뜻하기 때문입니다. 대신 그릇 크기 <code>static_cast&lt;unsigned&gt;(sizeof name)</code>을 꼭 넘겨야 해요.</details></li>
+    <li><span class="q"><code>%s</code>로 입력받을 때 <code>Game Programming</code>을 치면 무엇이 저장될까요?</span>
+      <details><summary>정답 보기</summary><code>Game</code>만 저장됩니다. 띄어쓰기에서 끊겨요.</details></li>
+    <li><span class="q">다음 C 코드를 C++ 스타일로 바꾸세요. <code>scanf_s("%d %d", &amp;a, &amp;b);</code></span>
+      <details><summary>정답 보기</summary><code>std::cin &gt;&gt; a &gt;&gt; b;</code></details></li>
+    <li><span class="q">다음 코드의 출력은? (입력: <code>3 5</code>)<br><code>scanf_s("%d %d", &amp;a, &amp;b); printf("%d + %d", b, a);</code></span>
+      <details><summary>정답 보기</summary><code>5 + 3</code> — 출력은 뒤에 적은 값 순서(<code>b</code>, <code>a</code>)를 따라가요.</details></li>
+  </ol>
+</section>
+
+<section id="lab">
+  <h2><span class="num">✎</span>실습 과제</h2>
+  <h3>과제 1. 캐릭터 생성 화면</h3>
+  <p>이름과 레벨을 입력받아 아래처럼 출력하세요. (<code>printf</code> + <code>scanf_s</code>)</p>
+<div class="term">캐릭터 이름을 입력하세요: <span style="color:#ffcb6b">Knight</span>
+레벨을 입력하세요: <span style="color:#ffcb6b">15</span>
+=====================
+ [Knight] Lv.15 생성 완료!
+=====================</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+
+int main()
+{
+    char name[255] = {};
+    int level = 0;
+
+    printf("캐릭터 이름을 입력하세요: ");
+    scanf_s("%254s", name, static_cast&lt;unsigned&gt;(sizeof name));
+    printf("레벨을 입력하세요: ");
+    scanf_s("%d", &amp;level);
+
+    printf("=====================\n");
+    printf(" [%s] Lv.%d 생성 완료!\n", name, level);
+    printf("=====================\n");
+    return 0;
+}</pre></details>
+
+  <h3>과제 2. 스탯 세 개 입력받기</h3>
+  <p>공격력, 방어력, 체력을 <b>한 줄에</b> 입력받아 출력하세요. 이번엔 <code>std::cin</code>과 <code>std::cout</code>만 씁니다.</p>
+<div class="term">공격력 방어력 체력을 입력하세요: <span style="color:#ffcb6b">120 80 1500</span>
+공격력: 120 / 방어력: 80 / 체력: 1500</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int atk = 0;
+    int def = 0;
+    int hp = 0;
+
+    std::cout &lt;&lt; "공격력 방어력 체력을 입력하세요: ";
+    std::cin &gt;&gt; atk &gt;&gt; def &gt;&gt; hp;
+    std::cout &lt;&lt; "공격력: " &lt;&lt; atk &lt;&lt; " / 방어력: " &lt;&lt; def &lt;&lt; " / 체력: " &lt;&lt; hp &lt;&lt; "\n";
+    return 0;
+}</pre></details>
+
+  <h3>과제 3. 주석 정리하기 (도전)</h3>
+  <p>과제 1 코드에서 <b>출력 부분 세 줄</b>을 <code>Ctrl+K, C</code>로 주석 처리해 실행해 보고, 다시 <code>Ctrl+K, U</code>로 풀어 보세요. 그다음 각 부분 위에 "무엇을 하는 코드인지" 한 줄 주석을 직접 달아 보세요.</p>
+</section>
+
+<footer>C++ 기초 · 2장 주석과 입력 · 이전 장: 출력하기 · 다음 장: 변수와 자료형</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const KW = /^(int|float|double|char|bool|void|return|namespace|using|const|auto|if|else|for|while|class|struct)$/;
+  const FN = /^(printf|main|cout|cin|endl|std|scanf_s|scanf|sizeof)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function hlString(raw){
+    return '<span class="tk-s">' + esc(raw).replace(/(\\[ntr"\\'0]|%\.?\d*[dfcs])/g,'<span class="tk-e">$1</span>') + '</span>';
+  }
+  function hl(src){
+    let out='', i=0;
+    while(i<src.length){
+      const rest=src.slice(i);
+      let m;
+      if(m=rest.match(/^\/\*[\s\S]*?\*\//)||(m=rest.match(/^\/\/[^\n]*/))){out+='<span class="tk-c">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^#\w+/)){out+='<span class="tk-p">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^"(?:\\.|[^"\\\n])*"/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^'(?:\\.|[^'\\\n])*'/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^\d+(?:\.\d+)?f?/)){out+='<span class="tk-n">'+m[0]+'</span>';}
+      else if(m=rest.match(/^[A-Za-z_]\w*/)){
+        const w=m[0];
+        out+= KW.test(w)?'<span class="tk-k">'+w+'</span>': FN.test(w)?'<span class="tk-f">'+w+'</span>': w;
+      }
+      else {m=[rest[0]];out+=esc(m[0]);}
+      i+=m[0].length;
+    }
+    return out;
+  }
+  document.querySelectorAll('pre.cpp').forEach(pre=>{
+    const raw=pre.textContent;
+    pre.innerHTML='<code>'+hl(raw)+'</code>';
+    const b=document.createElement('button');
+    b.className='copy';b.textContent='복사';
+    b.onclick=()=>{navigator.clipboard.writeText(raw).then(()=>{b.textContent='복사됨!';setTimeout(()=>b.textContent='복사',1200);});};
+    pre.appendChild(b);
+  });
+})();
+</script>
+<dialog class="kd-view" aria-labelledby="kd-heading">
+  <div class="kd-head"><strong id="kd-heading"></strong>
+    <button type="button" aria-label="그림 축소">−</button><button type="button" aria-label="그림 확대">+</button>
+    <button type="button">맞춤</button><button type="button">닫기</button>
+  </div>
+  <div class="kd-canvas" tabindex="0" aria-label="확대한 그림을 스크롤해서 보기"></div>
+</dialog>
+<script>
+(()=>{
+  const view=document.querySelector('.kd-view'), canvas=view.querySelector('.kd-canvas');
+  const [less,more,fit,close]=view.querySelectorAll('button');
+  let source,svg,focusButton,scale;
+  function resize(next){
+    scale=Math.min(3,Math.max(1,next));
+    const ratio=svg.viewBox.baseVal.width/svg.viewBox.baseVal.height;
+    const cap=parseFloat(getComputedStyle(view).maxHeight)-view.querySelector('.kd-head').offsetHeight-5;
+    const full=Math.min(canvas.clientWidth,Math.floor(Math.max(120,cap)*ratio));
+    svg.style.width=Math.round(full*scale)+'px';
+    canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;
+    canvas.scrollTop=0;
+    less.disabled=scale===1;
+    more.disabled=scale===3;
+  }
+  document.querySelectorAll('.kd-figure').forEach(fig=>{
+    const button=fig.querySelector('button');
+    button.onclick=()=>{
+      focusButton=button;
+      source=fig;
+      svg=fig.querySelector('svg');
+      view.querySelector('strong').textContent=fig.querySelector('strong').textContent;
+      fig.style.minHeight=fig.offsetHeight+'px';
+      canvas.append(svg);
+      view.showModal();
+      resize(1);
+      close.focus({preventScroll:true});
+    };
+  });
+  window.addEventListener('resize',()=>{if(view.open)resize(scale)});
+  more.onclick=()=>resize(scale+.5);
+  less.onclick=()=>resize(scale-.5);
+  fit.onclick=()=>resize(1);
+  close.onclick=()=>view.close();
+  view.onclick=e=>{if(e.target===view)view.close()};
+  view.onclose=()=>{
+    svg.removeAttribute('style');
+    source.querySelector('figcaption').before(svg);
+    source.style.minHeight='';
+    focusButton.focus({preventScroll:true});
+  };
+})();
+</script>
+</body>
+</html>

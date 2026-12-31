@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ 기초 3장 — 변수와 자료형 (int · const · float)</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#ffffff; --ink:#1d2433; --sub:#5b6474; --line:#e4e0d6;
+    --accent:#2f5bea; --accent-soft:#e8eefe; --warn:#c2410c; --warn-soft:#fff1e8;
+    --ok:#0f766e; --ok-soft:#e6f6f3;
+    --code-bg:#1e2230; --code-ink:#e6e9f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.75;font-size:16px}
+  .wrap{display:grid;grid-template-columns:240px 1fr;max-width:1180px;margin:0 auto;gap:32px;padding:32px 24px 80px}
+  nav{position:sticky;top:24px;align-self:start;font-size:14px}
+  nav .chap{font-size:12px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+  nav h2{font-size:18px;margin:4px 0 16px}
+  nav a{display:block;color:var(--sub);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line)}
+  nav a:hover{color:var(--accent);border-left-color:var(--accent)}
+  main{min-width:0}
+  header.hero{background:var(--ink);color:#fff;border-radius:18px;padding:36px 36px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+  header.hero .tag{display:inline-block;background:rgba(255,255,255,.12);padding:3px 12px;border-radius:99px;font-size:13px;letter-spacing:.08em}
+  header.hero h1{font-size:34px;margin:14px 0 6px;line-height:1.3}
+  header.hero p{margin:0;color:#c7cde0}
+  header.hero .deco{position:absolute;right:28px;top:22px;font-family:Consolas,monospace;font-size:64px;color:rgba(255,255,255,.07);font-weight:700}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:22px}
+  section h2{margin:0 0 6px;font-size:23px;display:flex;align-items:center;gap:12px}
+  section h2 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+  section h3{font-size:17px;margin:22px 0 6px}
+  .lead{color:var(--sub);margin-top:0}
+  code{font-family:"D2Coding",Consolas,"Courier New",monospace;background:#eef0f5;padding:1px 6px;border-radius:5px;font-size:.92em}
+  pre{background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:18px 20px;overflow:auto;font-size:14px;line-height:1.65;margin:12px 0;position:relative}
+  pre code{background:none;padding:0;color:inherit;font-size:inherit}
+  .copy{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.1);color:#cfd5e6;border:0;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .copy:hover{background:rgba(255,255,255,.2)}
+  .tk-c{color:#7f8aa3;font-style:italic}
+  .tk-s{color:#a5d6a7}
+  .tk-k{color:#82aaff;font-weight:600}
+  .tk-p{color:#f78c6c}
+  .tk-n{color:#ffcb6b}
+  .tk-e{color:#ff9cac;font-weight:700}
+  .tk-f{color:#c792ea}
+  .term{background:#0d1117;color:#d1fadf;border-radius:12px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;white-space:pre;overflow:auto;margin:12px 0}
+  .term::before{content:"▶ 실행 결과";display:block;color:#6b7a90;font-size:12px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:#faf9f6;font-size:13px;color:var(--sub);letter-spacing:.04em}
+  td code{white-space:nowrap}
+  .box{border-radius:12px;padding:14px 18px;margin:14px 0}
+  .box b.t{display:block;margin-bottom:2px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .warn{background:var(--warn-soft);border-left:4px solid var(--warn)}
+  .ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .goal{background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .goal .i{font-size:22px}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .vs > div{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .vs h4{margin:0 0 6px}
+  .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .flow span{background:#faf9f6;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+  .flow i{color:var(--sub);font-style:normal}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:#fcfbf8}
+  details summary{cursor:pointer;font-weight:600}
+  details[open] summary{margin-bottom:8px}
+  .q{font-weight:600}
+  ol.quiz{padding-left:20px}
+  ol.quiz li{margin-bottom:14px}
+  footer{color:var(--sub);font-size:13px;text-align:center;margin-top:30px}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static}.vs{grid-template-columns:1fr}}
+  @media print{nav,.copy{display:none}.wrap{grid-template-columns:1fr}section{break-inside:avoid}body{background:#fff}}
+  header.hero code{background:rgba(255,255,255,.14);color:#fff}
+  .table-scroll{display:contents}
+  @media screen and (max-width:1180px){
+    .table-scroll{display:block;overflow-x:auto;margin:12px 0}
+    .table-scroll table{margin:0}
+    .vs>div{min-width:0;overflow-wrap:anywhere}
+  }
+  @media screen and (max-width:860px){
+    main,nav{overflow-wrap:anywhere}
+    section h2{display:block}
+    section h2 .num{margin-right:12px;vertical-align:middle}
+    .flow>span{min-width:0}
+    .flow>span{max-width:100%}
+    .table-scroll th,.table-scroll td{min-width:6em}
+    pre.cpp{padding-top:46px}
+  }
+  @media screen and (max-width:540px){
+    .wrap{padding-inline:12px}
+    section{padding-inline:16px}
+    header.hero{padding-inline:20px}
+    th,td{padding-inline:8px}
+    section ul,section ol{padding-left:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="chap">CHAPTER 03</div>
+  <h2>변수와 자료형</h2>
+  <a href="#goal">학습 목표</a>
+  <a href="#full">전체 코드</a>
+  <a href="#s1">1. 변수 선언</a>
+  <a href="#s2">2. 값 바꾸기와 스코프</a>
+  <a href="#s3">3. 상수 const</a>
+  <a href="#s4">4. 기본 자료형</a>
+  <a href="#s5">5. 자료형은 해석 방법</a>
+  <a href="#s6">6. 크기 직접 확인</a>
+  <a href="#mistake">자주 하는 실수</a>
+  <a href="#quiz">확인 문제</a>
+  <a href="#lab">실습 과제</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="deco">int Number = 0;</div>
+  <span class="tag">C++ 기초 · 3장</span>
+  <h1>변수와 자료형<br>데이터를 담는 그릇</h1>
+  <p>2장에서 맛만 봤던 <b>변수</b>를 제대로 배웁니다. 값을 담는 법, 바꾸는 법, 바꾸지 못하게 잠그는 법, 그리고 그릇의 종류(자료형)까지요.</p>
+</header>
+
+<section id="goal">
+  <h2><span class="num">★</span>학습 목표</h2>
+  <div class="goals">
+    <div class="goal"><div class="i">📦</div><b>변수</b><br>선언하고 값을 대입하고 바꿀 수 있다</div>
+    <div class="goal"><div class="i">🔒</div><b>상수</b><br><code>const</code>로 바뀌면 안 되는 값을 잠근다</div>
+    <div class="goal"><div class="i">🧩</div><b>기본 자료형</b><br><code>int</code>, <code>float</code>, <code>bool</code> 등 종류와 크기를 안다</div>
+    <div class="goal"><div class="i">🧱</div><b>스코프</b><br>중괄호 <code>{ }</code> 안에서 같은 이름을 두 번 못 쓰는 이유를 안다</div>
+  </div>
+</section>
+
+<section id="full">
+  <h2><span class="num">0</span>오늘의 전체 코드</h2>
+  <p class="lead">이번 장 소스에는 출력문이 하나도 없어서, 실행해도 화면에는 아무것도 나오지 않아요. 변수를 만들고 값을 담는 모양을 눈으로 익히는 시간입니다. 아래는 수업 소스를 정리한 것이에요.</p>
+<pre class="cpp">int main()
+{
+    // 변수 선언 + 초기화
+    int Number = 0;
+
+    // 값 바꾸기 (대입)
+    Number = 2000;
+
+    // 상수
+    const int MaxNumber = 10;
+    // MaxNumber = 200;   // 에러! 상수는 바꿀 수 없어요
+
+    // 기본 자료형
+    int Number5 = 10;
+    float fNumber = 3.14f;
+
+    return 0;
+}</pre>
+<div class="term">(출력문이 없으므로 화면에는 아무것도 나타나지 않습니다.)</div>
+  <div class="box tip"><b class="t">💡 <code>#include &lt;iostream&gt;</code>가 없어요</b>이 코드는 <code>cout</code>이나 <code>printf</code>를 쓰지 않아서 <code>#include</code>가 필요 없습니다. 3장 뒤쪽의 "크기 직접 확인"처럼 출력을 하려면 다시 넣어야 해요.</div>
+</section>
+
+<section id="s1">
+  <h2><span class="num">1</span>변수 — 변할 수 있는 데이터</h2>
+  <p class="lead"><b>변수</b>는 프로그램이 실행되는 <b>동안 값이 변할 수 있는</b> 데이터를 담는 이름 붙은 그릇이에요. 반대로 변할 수 없는 데이터는 <b>상수</b>라고 부릅니다(3번에서 배워요).</p>
+<pre class="cpp">int Number = 0;</pre>
+  <div class="flow"><span><code>int</code><br><small>자료형: 정수형</small></span><span><code>Number</code><br><small>변수 이름</small></span><span><code>=</code><br><small>초기값 지정</small></span><span><code>0</code><br><small>값(데이터)</small></span></div>
+  <ul>
+    <li><b>자료형</b>: 그릇의 종류예요. <code>int</code>는 "정수를 담는 그릇"입니다.</li>
+    <li><b>변수 이름</b>: 내가 붙이는 이름표. 나중에 이 이름으로 값을 꺼내거나 바꿔요.</li>
+    <li>여기서 <code>=</code>는 변수를 만들 때 쓸 <b>초기값</b>을 지정해요. 이미 만든 변수의 값을 바꿀 때는 대입 연산자로 씁니다.</li>
+    <li>한 문장으로 읽으면 "정수형 그릇 <code>Number</code>를 <code>0</code>으로 초기화한다"예요.</li>
+  </ul>
+  <div class="box ok"><b class="t">✅ 변수를 만들 때 값을 정하는 것을 "초기화"라고 해요</b>선언과 동시에 값을 넣어 두는 습관을 들이세요. 2장에서 본 것처럼 안 넣으면 쓰레기 값이 들어 있을 수 있어요.</div>
+</section>
+
+<section id="s2">
+  <h2><span class="num">2</span>값 바꾸기와 스코프</h2>
+  <h3>다른 값을 대입하기</h3>
+<pre class="cpp">int Number = 0;
+Number = 2000;   // 이미 만든 변수에 새 값을 넣는다</pre>
+  <ul>
+    <li>두 번째 줄에는 <code>int</code>가 없어요. 그릇은 <b>처음 한 번만</b> 만들고, 그 뒤에는 이름만 써서 값을 갈아 끼웁니다.</li>
+    <li>이제 <code>Number</code>에는 0이 아니라 <b>2000</b>이 들어 있어요. 이전 값 0은 사라집니다.</li>
+  </ul>
+  <h3>스코프 — 중괄호 <code>{ }</code>가 만드는 방</h3>
+  <p><code>{ }</code>로 감싼 영역을 <b>스코프</b>라고 불러요. 같은 스코프 안에서는 <b>같은 이름의 변수를 두 번 만들 수 없습니다</b>. 규칙이에요.</p>
+  <div class="vs">
+    <div><h4>❌ 에러</h4><pre class="cpp">int Number = 0;
+int Number = 10;   // 같은 방에 같은 이름</pre></div>
+    <div><h4>✅ 정상</h4><pre class="cpp">int Number = 0;
+Number = 10;       // 값만 바꾸기</pre></div>
+  </div>
+  <div class="box tip"><b class="t">💡 비유</b>한 방(스코프)에 "Number"라는 이름표가 붙은 상자가 두 개 있으면 어느 쪽인지 알 수 없겠죠? 그래서 컴퓨터가 막아요. 수업 소스에서 <code>int Number = 10;</code>이 주석 처리되어 있던 이유가 이거예요. 스코프는 함수, 조건문 등을 배우면서 더 자세히 만납니다.</div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">3</span>상수 — 바꿀 수 없는 데이터</h2>
+<pre class="cpp">const int MaxNumber = 10;
+// MaxNumber = 200;   // 에러!</pre>
+  <ul>
+    <li>변수 앞에 <code>const</code>를 붙이면 <b>한 번 정한 값을 바꿀 수 없게</b> 잠가요. 바꾸려고 하면 컴파일 에러가 납니다.</li>
+    <li>그래서 <b>선언할 때 값을 꼭 같이 넣어야</b> 해요. 나중에 넣을 수가 없으니까요.</li>
+    <li>게임에서 "최대 레벨", "최대 인벤토리 칸 수"처럼 <b>절대 변하면 안 되는 값</b>에 씁니다.</li>
+  </ul>
+  <div class="box tip"><b class="t">💡 이름 규칙은 자유, 하지만 습관은 중요</b>수업 소스에서는 변수와 같은 방식으로 <code>MaxNumber</code>라고 이름 지었어요. 팀마다 상수 표기법이 달라서(대문자 <code>MAX_NUMBER</code> 등) 정답은 없지만, 한눈에 상수인 걸 알 수 있게 짓는 습관을 들이면 좋아요.</div>
+  <div class="box warn"><b class="t">⚠️ 상수의 값은 그대로 두세요</b>처음부터 <code>const</code>로 선언한 정수를 강제로 바꾸면 동작이 정의되지 않아요. 나중에 바꿀 값은 일반 변수로 선언하세요.</div>
+</section>
+
+<section id="s4">
+  <h2><span class="num">4</span>기본 자료형</h2>
+  <p class="lead">자료형은 크게 <b>기본 자료형</b>(C++이 처음부터 제공)과 <b>사용자 정의 자료형</b>(내가 만드는 것, 나중에 배워요)으로 나눠요. 지금은 기본 자료형부터 봅니다.</p>
+  <div class="table-scroll"><table>
+    <tr><th>자료형</th><th>종류</th><th>크기</th><th>담는 것</th></tr>
+    <tr><td><code>int</code></td><td>정수형</td><td>4byte</td><td>보통의 정수 (레벨, 체력 등)</td></tr>
+    <tr><td><code>short</code></td><td>정수형</td><td>2byte</td><td>작은 정수</td></tr>
+    <tr><td><code>long</code></td><td>정수형</td><td>4byte</td><td>정수 (수업 환경 기준)</td></tr>
+    <tr><td><code>float</code></td><td>실수형</td><td>4byte</td><td>소수점이 있는 수</td></tr>
+    <tr><td><code>double</code></td><td>실수형</td><td>8byte</td><td>더 정밀한 실수</td></tr>
+    <tr><td><code>bool</code></td><td>논리형</td><td>1byte</td><td>참(<code>true</code>) / 거짓(<code>false</code>)</td></tr>
+    <tr><td><code>char</code></td><td>문자형</td><td>1byte</td><td>문자 하나</td></tr>
+  </table></div>
+  <ul>
+    <li><b>크기</b>는 저장 공간의 크기예요. Windows/MSVC에서 <code>int</code>와 <code>float</code>는 모두 4바이트지만, <code>float</code>는 더 큰 수를 표현하는 대신 큰 정수를 하나하나 정확히 구분하지 못해요.</li>
+    <li>1byte = 8bit, 즉 0과 1을 8칸 담을 수 있어요. <code>int</code>는 4byte = 32칸이라 약 -21억 ~ +21억까지 표현합니다.</li>
+    <li><code>short</code>(2byte)는 -32768 ~ 32767까지만 담아요. 그릇이 작으니 담을 수 있는 숫자도 작죠.</li>
+  </ul>
+  <div class="box warn"><b class="t">⚠️ 크기는 환경에 따라 다를 수 있어요</b>위 표는 수업에서 쓰는 Visual Studio(Windows) 기준입니다. 특히 <code>long</code>은 운영체제·컴파일러에 따라 4byte일 수도 8byte일 수도 있어요. 정확한 크기가 중요할 땐 <code>sizeof</code>로 직접 확인합니다(6번).</div>
+</section>
+
+<section id="s5">
+  <h2><span class="num">5</span>자료형은 "데이터를 해석하는 방법"</h2>
+<pre class="cpp">int Number5 = 10;
+float fNumber = 3.14f;</pre>
+  <ul>
+    <li>컴퓨터 안에는 사실 0과 1밖에 없어요. 같은 0과 1의 나열이라도 <b>어떤 자료형이냐에 따라 다르게 읽습니다</b>.</li>
+    <li><code>Number5</code>에 어떤 값이 들어 있든 컴퓨터는 그걸 <b>정수</b>로 해석하고, <code>fNumber</code>에 들어 있는 건 <b>실수</b>로 해석해요.</li>
+    <li><b><code>3.14f</code>의 <code>f</code></b>: 소수 그대로 <code>3.14</code>라고 쓰면 <code>double</code>(8byte)로 취급돼요. 뒤에 <code>f</code>를 붙여야 <code>float</code>(4byte) 값이 됩니다.</li>
+  </ul>
+  <div class="flow"><span>[0][0][0][0][0][0][1][0]</span><i>→ <code>int</code>로 읽으면 →</i><span>정수</span><i>/</i><i>→ <code>char</code>로 읽으면 →</i><span>문자</span></div>
+  <div class="box tip"><b class="t">💡 변수 이름 앞의 <code>f</code></b>소스의 <code>fNumber</code>처럼 이름 앞에 자료형을 뜻하는 글자(<code>f</code>=float, <code>i</code>=int)를 붙이는 팀이 많아요. 그 이름만 봐도 어떤 그릇인지 알 수 있게 하려는 습관입니다. (5장의 <code>iNumber1</code> 같은 이름이 그 예예요.)</div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">6</span>크기 직접 확인하기 (추가 예제)</h2>
+  <p class="lead">아래는 수업 소스에는 없는, 이해를 돕기 위한 추가 예제예요. 2장에서 본 <code>sizeof</code>로 각 자료형의 크기를 출력해 봅니다.</p>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    std::cout &lt;&lt; "int    : " &lt;&lt; sizeof(int)    &lt;&lt; std::endl;
+    std::cout &lt;&lt; "short  : " &lt;&lt; sizeof(short)  &lt;&lt; std::endl;
+    std::cout &lt;&lt; "long   : " &lt;&lt; sizeof(long)   &lt;&lt; std::endl;
+    std::cout &lt;&lt; "float  : " &lt;&lt; sizeof(float)  &lt;&lt; std::endl;
+    std::cout &lt;&lt; "double : " &lt;&lt; sizeof(double) &lt;&lt; std::endl;
+    std::cout &lt;&lt; "bool   : " &lt;&lt; sizeof(bool)   &lt;&lt; std::endl;
+    std::cout &lt;&lt; "char   : " &lt;&lt; sizeof(char)   &lt;&lt; std::endl;
+    return 0;
+}</pre>
+<div class="term">int    : 4
+short  : 2
+long   : 4
+float  : 4
+double : 8
+bool   : 1
+char   : 1</div>
+  <p><small>위 결과는 Visual Studio(Windows) 기준이에요.</small></p>
+</section>
+
+<section id="mistake">
+  <h2><span class="num">!</span>자주 하는 실수</h2>
+  <div class="table-scroll"><table>
+    <tr><th>실수</th><th>무슨 일이?</th><th>고치기</th></tr>
+    <tr><td><code>int Number = 0;</code><br><code>int Number = 10;</code></td><td>같은 스코프에 같은 이름을 또 만들어서 에러</td><td>두 번째는 <code>Number = 10;</code></td></tr>
+    <tr><td><code>const int Max = 10;</code><br><code>Max = 200;</code></td><td>상수를 바꾸려 해서 에러</td><td>바꿀 값이면 <code>const</code>를 빼기</td></tr>
+    <tr><td><code>const int Max;</code></td><td>상수는 선언할 때 값이 꼭 필요해서 에러</td><td><code>const int Max = 10;</code></td></tr>
+    <tr><td><code>float f = 3.14;</code></td><td><code>double</code>을 <code>float</code>에 넣는다는 경고</td><td><code>float f = 3.14f;</code></td></tr>
+    <tr><td><code>int n = 3.7;</code></td><td>소수 부분이 버려져 <code>3</code>이 들어감</td><td>소수를 담으려면 <code>float</code>/<code>double</code></td></tr>
+    <tr><td><code>int n;</code> (초기화 안 함)</td><td>쓰레기 값이 들어 있음</td><td><code>int n = 0;</code></td></tr>
+  </table></div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">?</span>확인 문제</h2>
+  <ol class="quiz">
+    <li><span class="q"><code>int Number = 0;</code>을 네 부분(자료형, 변수 이름, 연산자, 값)으로 나누어 설명하세요.</span>
+      <details><summary>정답 보기</summary>자료형 <code>int</code>(정수형), 변수 이름 <code>Number</code>, 초기값을 지정하는 <code>=</code>, 값 <code>0</code>. "정수형 그릇 Number를 0으로 초기화한다."</details></li>
+    <li><span class="q">변수와 상수의 차이는 무엇인가요?</span>
+      <details><summary>정답 보기</summary>변수는 프로그램 실행 중에 값을 바꿀 수 있고, 상수(<code>const</code>)는 바꿀 수 없습니다.</details></li>
+    <li><span class="q">다음 코드에서 에러가 나는 줄은 어디이고 왜 그런가요?<br><code>int hp = 100;</code> / <code>int hp = 80;</code></span>
+      <details><summary>정답 보기</summary>두 번째 줄. 같은 스코프 안에 같은 이름의 변수를 또 만들 수 없어요. <code>hp = 80;</code>으로 값만 바꿔야 합니다.</details></li>
+    <li><span class="q">1byte짜리 자료형 두 가지를 쓰세요.</span>
+      <details><summary>정답 보기</summary><code>bool</code>, <code>char</code></details></li>
+    <li><span class="q"><code>float fNumber = 3.14f;</code>에서 <code>f</code>를 빼면 어떻게 되나요?</span>
+      <details><summary>정답 보기</summary><code>3.14</code>는 <code>double</code> 값이라, 4byte <code>float</code>에 넣을 때 경고가 납니다(값 일부가 줄어들 수 있다는 뜻).</details></li>
+    <li><span class="q">같은 0과 1의 나열이라도 <code>int</code>로 읽을 때와 <code>float</code>로 읽을 때 결과가 다른 이유는?</span>
+      <details><summary>정답 보기</summary>자료형은 데이터를 <b>해석하는 방법</b>이기 때문이에요. 컴퓨터는 변수의 자료형을 보고 그에 맞는 방식으로 읽습니다.</details></li>
+  </ol>
+</section>
+
+<section id="lab">
+  <h2><span class="num">✎</span>실습 과제</h2>
+  <h3>과제 1. 캐릭터 상태창</h3>
+  <p>레벨(<code>int</code>), 체력(<code>int</code>), 공격속도(<code>float</code>), 생존 여부(<code>bool</code>), 등급(<code>char</code>) 변수를 만들고 값을 넣어 아래처럼 출력하세요. (<code>std::cout</code>)</p>
+<div class="term">레벨: 15
+체력: 1500
+공격속도: 1.5
+생존 여부: 1
+등급: S</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int level = 15;
+    int hp = 1500;
+    float attackSpeed = 1.5f;
+    bool isAlive = true;
+    char grade = 'S';
+
+    std::cout &lt;&lt; "레벨: " &lt;&lt; level &lt;&lt; "\n";
+    std::cout &lt;&lt; "체력: " &lt;&lt; hp &lt;&lt; "\n";
+    std::cout &lt;&lt; "공격속도: " &lt;&lt; attackSpeed &lt;&lt; "\n";
+    std::cout &lt;&lt; "생존 여부: " &lt;&lt; isAlive &lt;&lt; "\n";
+    std::cout &lt;&lt; "등급: " &lt;&lt; grade &lt;&lt; "\n";
+    return 0;
+}</pre>
+    <p><small><code>bool</code>은 <code>cout</code>으로 출력하면 <code>true</code>가 아니라 <code>1</code>(거짓이면 <code>0</code>)로 나와요.</small></p></details>
+
+  <h3>과제 2. 체력 풀 회복</h3>
+  <p>최대 체력을 상수 <code>MaxHp</code>(1000)로 두세요. 현재 체력을 입력받아 출력한 뒤, 현재 체력을 최대 체력으로 <b>대입</b>해서 다시 출력합니다.</p>
+<div class="term">현재 체력을 입력하세요: <span style="color:#ffcb6b">350</span>
+회복 전 체력: 350
+회복 후 체력: 1000 / 1000</div>
+  <p><small>(입력은 예시입니다.)</small></p>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    const int MaxHp = 1000;
+    int hp = 0;
+
+    std::cout &lt;&lt; "현재 체력을 입력하세요: ";
+    std::cin &gt;&gt; hp;
+    std::cout &lt;&lt; "회복 전 체력: " &lt;&lt; hp &lt;&lt; "\n";
+
+    hp = MaxHp;
+    std::cout &lt;&lt; "회복 후 체력: " &lt;&lt; hp &lt;&lt; " / " &lt;&lt; MaxHp &lt;&lt; "\n";
+    return 0;
+}</pre></details>
+
+  <h3>과제 3. 변수 크기 표 만들기 (도전)</h3>
+  <p><code>int level</code>, <code>float attackSpeed</code>, <code>bool isAlive</code>, <code>char grade</code>, <code>double damage</code> 변수를 만들고, <code>sizeof(변수이름)</code>으로 각 변수의 크기를 출력하세요. (자료형 이름 말고 <b>변수 이름</b>을 넣어 봅니다.)</p>
+<div class="term">level       : 4
+attackSpeed : 4
+isAlive     : 1
+grade       : 1
+damage      : 8</div>
+  <details><summary>예시 답안 보기</summary>
+<pre class="cpp">#include &lt;iostream&gt;
+
+int main()
+{
+    int level = 1;
+    float attackSpeed = 1.0f;
+    bool isAlive = true;
+    char grade = 'A';
+    double damage = 12.5;
+
+    std::cout &lt;&lt; "level       : " &lt;&lt; sizeof(level) &lt;&lt; "\n";
+    std::cout &lt;&lt; "attackSpeed : " &lt;&lt; sizeof(attackSpeed) &lt;&lt; "\n";
+    std::cout &lt;&lt; "isAlive     : " &lt;&lt; sizeof(isAlive) &lt;&lt; "\n";
+    std::cout &lt;&lt; "grade       : " &lt;&lt; sizeof(grade) &lt;&lt; "\n";
+    std::cout &lt;&lt; "damage      : " &lt;&lt; sizeof(damage) &lt;&lt; "\n";
+    return 0;
+}</pre></details>
+</section>
+
+<footer>C++ 기초 · 3장 변수와 자료형 · 이전 장: 주석과 입력 · 다음 장: 개발 팁과 버전 관리</footer>
+</main>
+</div>
+
+<script>
+(function(){
+  const KW = /^(int|float|double|char|bool|void|return|namespace|using|const|auto|if|else|for|while|class|struct)$/;
+  const FN = /^(printf|main|cout|cin|endl|std|scanf_s|scanf|sizeof)$/;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function hlString(raw){
+    return '<span class="tk-s">' + esc(raw).replace(/(\\[ntr"\\'0]|%\.?\d*[dfcs])/g,'<span class="tk-e">$1</span>') + '</span>';
+  }
+  function hl(src){
+    let out='', i=0;
+    while(i<src.length){
+      const rest=src.slice(i);
+      let m;
+      if(m=rest.match(/^\/\*[\s\S]*?\*\//)||(m=rest.match(/^\/\/[^\n]*/))){out+='<span class="tk-c">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^#\w+/)){out+='<span class="tk-p">'+esc(m[0])+'</span>';}
+      else if(m=rest.match(/^"(?:\\.|[^"\\\n])*"/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^'(?:\\.|[^'\\\n])*'/)){out+=hlString(m[0]);}
+      else if(m=rest.match(/^\d+(?:\.\d+)?f?/)){out+='<span class="tk-n">'+m[0]+'</span>';}
+      else if(m=rest.match(/^[A-Za-z_]\w*/)){
+        const w=m[0];
+        out+= KW.test(w)?'<span class="tk-k">'+w+'</span>': FN.test(w)?'<span class="tk-f">'+w+'</span>': w;
+      }
+      else {m=[rest[0]];out+=esc(m[0]);}
+      i+=m[0].length;
+    }
+    return out;
+  }
+  document.querySelectorAll('pre.cpp').forEach(pre=>{
+    const raw=pre.textContent;
+    pre.innerHTML='<code>'+hl(raw)+'</code>';
+    const b=document.createElement('button');
+    b.className='copy';b.textContent='복사';
+    b.onclick=()=>{navigator.clipboard.writeText(raw).then(()=>{b.textContent='복사됨!';setTimeout(()=>b.textContent='복사',1200);});};
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
